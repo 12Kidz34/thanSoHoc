@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>La Bàn Sự Nghiệp Thần Số Học Premium</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/scripts/choices.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Poppins:wght@300;400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/styles/choices.min.css">
+  <link rel="stylesheet" href="styles.css">
+ </head>
+ <body class="h-full gradient-premium text-white overflow-auto">
+  <div id="app" class="min-h-full"><!-- PAGE 1: FORM -->
+   <div id="form-page" class="min-h-full py-12 px-4 relative overflow-hidden">
+    <!-- Background Animation -->
+    <div class="fixed inset-0 opacity-20 pointer-events-none">
+     <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl blob-animation-1"></div>
+     <div class="absolute top-40 right-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl blob-animation-2"></div>
+    </div>
+    <div class="max-w-3xl mx-auto relative z-10">
+     <!-- HTO Group Header -->
+     <div class="flex items-center justify-between mb-8 px-4 py-3 glass-card rounded-2xl slide-up">
+      <div class="flex items-center gap-3"><img src="https://res.cloudinary.com/djyq3kmgb/image/upload/v1771898961/Logo_HTO_GROUPpng-02_2_fpe7wl.png" alt="HTO Group Logo" loading="lazy" class="h-12 w-auto" onerror="console.error('Logo failed to load:', this.src); this.style.display='none';">
+       <div>
+        <p class="text-xs text-gray-400 uppercase tracking-widest">Powered by</p>
+        <p id="company-name" class="text-lg font-bold text-yellow-400">HTO Group</p>
+       </div>
+      </div>
+      <div class="text-right">
+       <p class="text-xs text-gray-400">📱 Công Cụ Du Học</p>
+       <p class="text-sm font-semibold">Thần Số Học</p>
+      </div>
+     </div><!-- Header Section -->
+     <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full glass-card mb-6 slide-up">
+       <span class="text-2xl animate-bounce">✨</span> <span class="text-sm font-semibold tracking-wider">Hệ Thống Phân Tích Toàn Diện</span>
+      </div>
+      <h1 class="text-5xl md:text-6xl font-playfair font-bold mb-4 slide-up" style="animation-delay: 0.1s;"><span class="number-display">Thần số học</span><br><span class="text-white">La bàn nghề nghiệp</span></h1>
+      <p class="text-lg text-gray-300 max-w-2xl mx-auto slide-up" style="animation-delay: 0.2s;">Khám phá những con số ẩn sâu trong ngày sinh của bạn, định hướng con đường sự nghiệp tương lai, và tìm kiếm quốc gia du học lý tưởng.</p>
+     </div><!-- Progress Bar -->
+     <div class="mb-8 slide-up" style="animation-delay: 0.25s;">
+      <div class="progress-container">
+       <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="progress-steps">
+       <div class="progress-step active" data-section="1">
+        <div class="step-circle">1</div>
+        <div class="step-label">Cá nhân</div>
+       </div>
+       <div class="progress-step" data-section="2">
+        <div class="step-circle">2</div>
+        <div class="step-label">Sở thích</div>
+       </div>
+       <div class="progress-step" data-section="3">
+        <div class="step-circle">3</div>
+        <div class="step-label">Liên hệ</div>
+       </div>
+      </div>
+     </div><!-- Form Container -->
+     <div class="glass-card rounded-3xl p-8 md:p-10 slide-up" style="animation-delay: 0.3s;">
+      <form id="survey-form" class="space-y-8">
+       <!-- Stage 1: Personal Info -->
+       <div id="stage-1" class="form-stage" data-stage="1">
+        <div class="space-y-6">
+         <div class="flex items-center gap-3 mb-6">
+          <div class="step-indicator" style="width: 50px; height: 50px;">
+           1
+          </div>
+          <div>
+           <h2 class="text-2xl font-playfair font-bold">Thông tin cá nhân</h2>
+           <p class="text-sm text-gray-400 mt-1">Bước 1 của 3</p>
+          </div>
+         </div>
+        <div class="grid md:grid-cols-2 gap-6">
+         <div class="form-group">
+          <label class="block text-sm font-semibold mb-3 text-gray-200">👤 Họ và tên *</label> <input type="text" id="fullName" required placeholder="Nguyễn Văn A" class="shine-input w-full px-5 py-3 rounded-2xl input-premium text-white placeholder-gray-500 focus:outline-none">
+         </div>
+         <div class="form-group">
+          <label class="block text-sm font-semibold mb-3 text-gray-200">📅 Ngày sinh (DD/MM/YYYY) *</label> <input type="text" id="birthDate" required placeholder="02/11/2007" maxlength="10" class="shine-input w-full px-5 py-3 rounded-2xl input-premium text-white placeholder-gray-500 focus:outline-none" pattern="\d{2}/\d{2}/\d{4}">
+         </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+         <div class="form-group">
+          <label class="block text-sm font-semibold mb-3 text-gray-200">👥 Giới tính *</label> <select id="gender" required class="shine-input w-full px-5 py-3 rounded-2xl input-premium text-white focus:outline-none bg-transparent"> <option value="" class="bg-gray-900">Chọn giới tính</option> <option value="male" class="bg-gray-900">👨 Nam</option> <option value="female" class="bg-gray-900">👩 Nữ</option> <option value="other" class="bg-gray-900">✨ Khác</option> </select>
+         </div>
+         <div class="form-group">
+          <label class="block text-sm font-semibold mb-3 text-gray-200">📖 Lớp / Năm học *</label> <select id="currentGrade" required class="shine-input w-full px-5 py-3 rounded-2xl input-premium text-white focus:outline-none bg-transparent"> <option value="" class="bg-gray-900">Chọn</option> <option value="10" class="bg-gray-900">📚 Lớp 10</option> <option value="11" class="bg-gray-900">📚 Lớp 11</option> <option value="12" class="bg-gray-900">📚 Lớp 12</option> <option value="uni-1" class="bg-gray-900">🎓 Sinh viên năm 1</option> <option value="uni-2" class="bg-gray-900">🎓 Sinh viên năm 2</option> <option value="uni-3" class="bg-gray-900">🎓 Sinh viên năm 3</option> <option value="uni-4" class="bg-gray-900">🎓 Sinh viên năm 4</option> </select>
+         </div>
+         <div class="form-group">
+          <label class="block text-sm font-semibold mb-3 text-gray-200">⭐ GPA trung bình</label> <input type="number" id="gpa" step="0.1" min="0" max="10" placeholder="8.5" class="shine-input w-full px-5 py-3 rounded-2xl input-premium text-white placeholder-gray-500 focus:outline-none">
+         </div>
+        </div>
+       </div>
+       </div><!-- Stage 2: Interests -->
+       <div id="stage-2" class="form-stage hidden" data-stage="2">
+        <div class="space-y-6">
+         <div class="flex items-center gap-3 mb-6">
+          <div class="step-indicator" style="width: 50px; height: 50px;">
+           2
+          </div>
+          <div>
+           <h2 class="text-2xl font-playfair font-bold">Sở thích &amp; Đam mê</h2>
+           <p class="text-sm text-gray-400 mt-1">Bước 2 của 3</p>
+          </div>
+         </div>
+        <div class="space-y-4">
+         <div class="flex items-center gap-2 mb-4 text-sm text-gray-400"><span>💡 Chọn những lĩnh vực bạn quan tâm</span> <span id="interest-count" class="ml-auto bg-yellow-400/20 px-3 py-1 rounded-full text-xs text-yellow-300 font-semibold">0/10</span>
+         </div>
+         <div id="interests-container" class="grid grid-cols-2 md:grid-cols-3 gap-3"><label class="interest-item flex items-center gap-3 p-4 rounded-2xl glass-card cursor-pointer group hover:bg-white/15 transition-all transform hover:scale-105 duration-300" data-value="tech"> <input type="checkbox" name="interests" value="tech" class="w-5 h-5 rounded accent-yellow-500 hidden"> <span class="flex items-center gap-2 w-full"> <span class="text-2xl group-hover:scale-125 transition-transform duration-300">💻</span> <span class="text-sm font-medium">Công nghệ</span> </span> </label> <label class="interest-item flex items-center gap-3 p-4 rounded-2xl glass-card cursor-pointer group hover:bg-white/15 transition-all transform hover:scale-105 duration-300" data-value="business"> <input type="checkbox" name="interests" value="business" class="w-5 h-5 rounded accent-yellow-500 hidden"> <span class="flex items-center gap-2 w-full"> <span class="text-2xl group-hover:scale-125 transition-transform duration-300">📊</span> <span class="text-sm font-medium">Kinh doanh</span> </span> </label> <label class="interest-item flex items-center gap-3 p-4 rounded-2xl glass-card cursor-pointer group hover:bg-white/15 transition-all transform hover:scale-105 duration-300" data-value="art"> <input type="checkbox" name="interests" value="art" class="w-5 h-5 rounded accent-yellow-500 hidden"> <span class="flex items-center gap-2 w-full"> <span class="text-2xl group-hover:scale-125 transition-transform duration-300">🎨</span> <span class="text-sm font-medium">Nghệ thuật</span> </span> </label> <label class="interest-item flex items-center gap-3 p-4 rounded-2xl glass-card cursor-pointer group hover:bg-white/15 transition-all transform hover:scale-105 duration-300" data-value="social"> <input type="checkbox" name="interests" value="social" class="w-5 h-5 rounded accent-yellow-500 hidden"> <span class="flex items-center gap-2 w-full"> <span class="text-2xl group-hover:scale-125 transition-transform duration-300">🤝</span> <span class="text-sm font-medium">Xã hội</span> </span> </label> <label class="interest-item flex items-center gap-3 p-4 rounded-2xl glass-card cursor-pointer group hover:bg-white/15 transition-all transform hover:scale-105 duration-300" data-value="travel"> <input type="checkbox" name="interests" value="travel" class="w-5 h-5 rounded accent-yellow-500 hidden"> <span class="flex items-center gap-2 w-full"> <span class="text-2xl group-hover:scale-125 transition-transform duration-300">✈️</span> <span class="text-sm font-medium">Du lịch</span> </span> </label> <label class="interest-item flex items-center gap-3 p-4 rounded-2xl glass-card cursor-pointer group hover:bg-white/15 transition-all transform hover:scale-105 duration-300" data-value="science"> <input type="checkbox" name="interests" value="science" class="w-5 h-5 rounded accent-yellow-500 hidden"> <span class="flex items-center gap-2 w-full"> <span class="text-2xl group-hover:scale-125 transition-transform duration-300">🔬</span> <span class="text-sm font-medium">Khoa học</span> </span> </label> <label class="interest-item flex items-center gap-3 p-4 rounded-2xl glass-card cursor-pointer group hover:bg-white/15 transition-all transform hover:scale-105 duration-300" data-value="health"> <input type="checkbox" name="interests" value="health" class="w-5 h-5 rounded accent-yellow-500 hidden"> <span class="flex items-center gap-2 w-full"> <span class="text-2xl group-hover:scale-125 transition-transform duration-300">🏥</span> <span class="text-sm font-medium">Y tế</span> </span> </label> <label class="interest-item flex items-center gap-3 p-4 rounded-2xl glass-card cursor-pointer group hover:bg-white/15 transition-all transform hover:scale-105 duration-300" data-value="education"> <input type="checkbox" name="interests" value="education" class="w-5 h-5 rounded accent-yellow-500 hidden"> <span class="flex items-center gap-2 w-full"> <span class="text-2xl group-hover:scale-125 transition-transform duration-300">📚</span> <span class="text-sm font-medium">Giáo dục</span> </span> </label> <label class="interest-item flex items-center gap-3 p-4 rounded-2xl glass-card cursor-pointer group hover:bg-white/15 transition-all transform hover:scale-105 duration-300" data-value="media"> <input type="checkbox" name="interests" value="media" class="w-5 h-5 rounded accent-yellow-500 hidden"> <span class="flex items-center gap-2 w-full"> <span class="text-2xl group-hover:scale-125 transition-transform duration-300">🎬</span> <span class="text-sm font-medium">Truyền thông</span> </span> </label>
+         </div>
+        </div>
+       </div>
+       </div><!-- Stage 3: Contact -->
+       <div id="stage-3" class="form-stage hidden" data-stage="3">
+        <div class="space-y-6">
+         <div class="flex items-center gap-3 mb-6">
+          <div class="step-indicator" style="width: 50px; height: 50px;">
+           3
+          </div>
+          <div>
+           <h2 class="text-2xl font-playfair font-bold">Thông tin liên hệ</h2>
+           <p class="text-sm text-gray-400 mt-1">Bước 3 của 3 - Hoàn tất</p>
+          </div>
+         </div>
+        <div class="grid md:grid-cols-2 gap-6">
+         <div class="form-group">
+          <label class="block text-sm font-semibold mb-3 text-gray-200">✉️ Email nhận báo cáo *</label> <input type="email" id="email" required placeholder="email@example.com" class="shine-input w-full px-5 py-3 rounded-2xl input-premium text-white placeholder-gray-500 focus:outline-none">
+         </div>
+         <div class="form-group">
+          <label class="block text-sm font-semibold mb-3 text-gray-200">📱 SĐT phụ huynh *</label> <input type="tel" id="parentPhone" required placeholder="0912 345 678" class="shine-input w-full px-5 py-3 rounded-2xl input-premium text-white placeholder-gray-500 focus:outline-none">
+         </div>
+        </div>
+       </div>
+       </div>
+
+       <!-- Navigation Buttons -->
+       <div class="flex gap-4 pt-6">
+        <button type="button" id="btn-prev" class="flex-1 py-4 px-6 rounded-2xl glass-card hover:bg-white/20 text-white font-bold transition-all hidden"> ← Quay lại </button>
+        <button type="button" id="btn-next" class="flex-1 py-4 px-6 rounded-2xl btn-primary text-gray-900 font-bold transition-all"> Tiếp theo → </button>
+        <button type="submit" id="submit-btn" class="flex-1 py-4 px-6 rounded-2xl btn-primary text-gray-900 font-bold transition-all hidden flex items-center justify-center gap-2"> <span>🔮</span> <span id="btn-text">Khám phá lộ trình</span> </button>
+       </div>
+
+       <p class="text-center text-xs text-gray-400">🔒 Dữ liệu được bảo mật tuyệt đối • ✅ 10,000+ học sinh đã khám phá tương lai</p>
+      </form>
+     </div>
+    </div>
+   </div><!-- PAGE 2: LOADING -->
+   <div id="loading-page" class="min-h-full flex items-center justify-center py-8 px-4 hidden gradient-premium">
+    <div class="text-center max-w-2xl">
+     <div class="relative w-56 h-56 mx-auto mb-8 animate-pulse">
+      <div class="absolute inset-0 rounded-full border-2 border-yellow-400/20"></div>
+      <div class="absolute inset-0 rounded-full border-2 border-transparent border-t-yellow-400 animate-spin"></div>
+      <div class="absolute inset-6 rounded-full border-2 border-blue-400/20"></div>
+      <div class="absolute inset-6 rounded-full border-2 border-transparent border-t-blue-400 animate-spin" style="animation-duration: 1.5s; animation-direction: reverse;"></div>
+      <div class="absolute inset-12 rounded-full glass-card glow-animation flex items-center justify-center">
+       <span id="spinning-number" class="text-6xl font-playfair font-bold number-display animate-bounce" style="animation-duration: 1s;">0</span>
+      </div>
+     </div>
+     <h2 class="text-3xl font-playfair font-bold mb-3 slide-up" style="animation-delay: 0.1s;">🔮 Phân tích vận mệnh...</h2>
+     <p id="loading-text" class="text-gray-300 text-lg mb-4 fade-in-scale">Tính toán con số chủ đạo</p>
+     
+     <!-- Age and Calculation Info -->
+     <div class="glass-card rounded-2xl p-6 mb-6 text-left slide-up" style="animation-delay: 0.2s;">
+      <div class="grid md:grid-cols-2 gap-4 mb-4">
+       <div class="space-y-2 reveal-card">
+        <p class="text-gray-400 text-sm">📅 Năm sinh của bạn</p>
+        <p id="birth-year" class="text-2xl font-bold text-yellow-400">2005</p>
+       </div>
+       <div class="space-y-2 reveal-card" style="animation-delay: 0.1s;">
+        <p class="text-gray-400 text-sm">🎂 Tuổi hiện tại</p>
+        <p id="current-age" class="text-2xl font-bold text-yellow-400">21 tuổi</p>
+       </div>
+      </div>
+      <div class="pt-4 border-t border-white/10">
+       <p class="text-sm font-semibold text-yellow-400 mb-3">📊 Quy trình tính toán:</p>
+       <div id="calculation-steps" class="space-y-2 text-xs text-gray-300">
+        <p class="animate-pulse" style="animation-delay: 0s;">→ Cộng tổng các chữ số sinh nhật...</p>
+        <p class="animate-pulse" style="animation-delay: 0.15s;">→ Cộng tổng các chữ số tháng...</p>
+        <p class="animate-pulse" style="animation-delay: 0.3s;">→ Cộng tổng các chữ số năm...</p>
+        <p class="animate-pulse" style="animation-delay: 0.45s;">→ Rút gọn tổng về con số đơn vị (1-9, 11, 22, 33)</p>
+       </div>
+      </div>
+     </div>
+     
+     <div class="flex justify-center gap-2">
+      <div class="w-3 h-3 rounded-full bg-yellow-400 animate-bounce" style="animation-delay: 0s;"></div>
+      <div class="w-3 h-3 rounded-full bg-yellow-400 animate-bounce" style="animation-delay: 0.2s;"></div>
+      <div class="w-3 h-3 rounded-full bg-yellow-400 animate-bounce" style="animation-delay: 0.4s;"></div>
+     </div>
+    </div>
+   </div><!-- PAGE 3: RESULTS -->
+   <div id="results-page" class="min-h-full py-12 px-4 hidden gradient-premium relative overflow-hidden">
+    <!-- Background Animation -->
+    <div class="fixed inset-0 opacity-10 pointer-events-none">
+     <div class="absolute top-20 left-10 w-96 h-96 bg-yellow-600 rounded-full mix-blend-multiply filter blur-3xl blob-animation-1"></div>
+    </div>
+    <div class="max-w-6xl mx-auto relative z-10">
+     <!-- Main Number Card -->
+     <div id="main-number-card" class="glass-card rounded-3xl p-10 md:p-12 mb-8 text-center relative overflow-hidden group slide-up scroll-reveal">
+      <div class="absolute top-0 left-0 w-full h-1 gold-gradient"></div>
+      <div class="absolute -top-40 -right-40 w-80 h-80 bg-yellow-600/10 rounded-full blur-3xl group-hover:blur-2xl transition-all duration-500"></div>
+      <p class="text-yellow-400 uppercase tracking-widest text-sm font-semibold mb-6">Con số chủ đạo của bạn</p>
+      <div class="relative inline-block mx-auto mb-8">
+       <div class="absolute inset-0 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-600/50 blur-3xl glow-animation"></div>
+       <div class="relative w-40 h-40 rounded-full gold-gradient flex items-center justify-center">
+        <span id="life-path-number" class="text-7xl font-playfair font-bold text-gray-900">7</span>
+       </div>
+      </div>
+      <h2 id="personality-title" class="text-3xl md:text-4xl font-playfair font-bold mb-3 number-display">Nhà Phân Tích Chiến Lược</h2>
+      <p id="personality-desc" class="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">Bạn sở hữu trí tuệ sắc bén và khả năng phân tích xuất sắc. Sự tò mò và ham học hỏi dẫn dắt bạn khám phá những chân lý sâu sắc.</p>
+      
+      <!-- Expanded Personality Section -->
+      <div id="expanded-personality" class="mt-8 pt-8 border-t border-white/20 text-left space-y-4">
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white/5 rounded-2xl p-4 reveal-card">
+         <p class="text-yellow-400 font-semibold mb-2 text-center">💎 Tính cách nổi bật</p>
+         <p id="personality-expanded" class="text-sm text-gray-300">Đang tải...</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-4">
+         <p class="text-yellow-400 font-semibold mb-2 text-center">🎯 Sức mạnh cốt lõi</p>
+         <p id="personality-strengths" class="text-sm text-gray-300">Đang tải...</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-4">
+         <p class="text-yellow-400 font-semibold mb-2 text-center">⚡ Thách thức</p>
+         <p id="personality-challenges" class="text-sm text-gray-300">Đang tải...</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-4">
+         <p class="text-yellow-400 font-semibold mb-2 text-center">🌈 Triển vọng tương lai</p>
+         <p id="personality-future" class="text-sm text-gray-300">Đang tải...</p>
+        </div>
+       </div>
+       
+       <!-- Similar Numbers -->
+       <div class="bg-white/5 rounded-2xl p-4">
+        <p class="text-yellow-400 font-semibold mb-3">👥 Những người cùng con số với bạn</p>
+        <p id="similar-numbers" class="text-sm text-gray-300">Đang tải...</p>
+       </div>
+       
+       <!-- Recommendations -->
+       <div class="bg-white/5 rounded-2xl p-4">
+        <p class="text-yellow-400 font-semibold mb-3">💡 Lời khuyên cho thành công</p>
+        <ul id="recommendations" class="text-sm text-gray-300 space-y-2 list-none"></ul>
+       </div>
+       
+       <!-- Developmental Activities -->
+       <div class="bg-white/5 rounded-2xl p-4">
+        <p class="text-yellow-400 font-semibold mb-3">🚀 Hoạt động phát triển bản thân</p>
+        <ul id="developmental-activities" class="text-sm text-gray-300 space-y-2 list-none"></ul>
+       </div>
+      </div>
+     </div><!-- Three Number Cards -->
+     <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="glass-card rounded-2xl p-8 text-center card-hover slide-up scroll-reveal" style="animation-delay: 0s;">
+       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center mx-auto mb-4 glow-animation">
+        <span id="destiny-number" class="text-3xl font-bold text-white">5</span>
+       </div>
+       <h3 class="font-playfair font-bold text-xl mb-2">Số Sứ Mệnh</h3>
+       <p id="destiny-title" class="text-gray-400 mb-3">Người Khai Phá</p>
+       <p class="text-xs text-gray-500">Đây là con số định hướng mục đích sống và hành trình tâm linh của bạn</p>
+      </div>
+      <div class="glass-card rounded-2xl p-8 text-center card-hover slide-up scroll-reveal" style="animation-delay: 0.1s;">
+       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center mx-auto mb-4 glow-animation">
+        <span id="soul-number" class="text-3xl font-bold text-white">3</span>
+       </div>
+       <h3 class="font-playfair font-bold text-xl mb-2">Số Linh Hồn</h3>
+       <p id="soul-title" class="text-gray-400 mb-3">Người Sáng Tạo</p>
+       <p class="text-xs text-gray-500">Con số này phản ánh những khao khát sâu sắc nhất trong tâm hồn bạn</p>
+      </div>
+      <div class="glass-card rounded-2xl p-8 text-center card-hover slide-up scroll-reveal" style="animation-delay: 0.2s;">
+       <div class="w-20 h-20 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center mx-auto mb-4 glow-animation">
+        <span id="personal-year" class="text-3xl font-bold text-white">1</span>
+       </div>
+       <h3 class="font-playfair font-bold text-xl mb-2">Năm Cá Nhân</h3>
+       <p id="year-title" class="text-gray-400 mb-3">Khởi đầu mới</p>
+       <p class="text-xs text-gray-500">Năm này dự báo những ảnh hưởng năng lượng chính trong cuộc đời bạn</p>
+      </div>
+     </div><!-- Tabs Navigation -->
+     <div id="tabs" class="flex gap-6 mb-8 overflow-x-auto pb-2 border-b border-white/10 scroll-reveal">
+      <button class="tab-btn tab-active px-6 py-3 font-semibold whitespace-nowrap transition-all" data-tab="analysis">📊 Phân tích chi tiết</button> <button class="tab-btn px-6 py-3 font-semibold whitespace-nowrap transition-all" data-tab="career">🎯 Ngành nghề phù hợp</button> <button class="tab-btn px-6 py-3 font-semibold whitespace-nowrap transition-all" data-tab="countries">🌍 Du học quốc tế</button> <button class="tab-btn px-6 py-3 font-semibold whitespace-nowrap transition-all" data-tab="timeline">📅 Lộ trình</button>
+     </div><!-- Tab Content -->
+     <div id="tab-analysis" class="tab-content glass-card rounded-2xl p-8 mb-8 slide-up scroll-reveal">
+      <h3 class="text-2xl font-playfair font-bold mb-6">📊 Phân Tích Chi Tiết Tính Cách</h3><!-- Traits -->
+      <div class="mb-8" id="traits-container">
+       <h4 class="text-lg font-semibold mb-4 text-yellow-400">Năng lực cốt lõi</h4>
+       <div id="trait-bars" class="space-y-4">
+        <!-- Trait bars will be generated dynamically by JavaScript -->
+       </div>
+      </div><!-- Radar Chart -->
+      <div class="mb-8 p-6 bg-white/5 rounded-2xl scroll-reveal">
+       <h4 class="text-lg font-semibold mb-4 text-yellow-400">Biểu đồ năng lực</h4>
+       <canvas id="radarChart" style="max-width: 300px; margin: 0 auto;"></canvas>
+      </div><!-- Personality Insights -->
+      <div class="space-y-4">
+       <h4 class="text-lg font-semibold text-yellow-400">Đặc điểm tính cách</h4>
+       <div class="insight-box p-4 rounded-xl scroll-reveal">
+        <p class="font-semibold mb-2">✓ Điểm mạnh</p>
+        <p class="text-gray-300">Phân tích sâu, tư duy logic, khám phá sự thật, sự kiên trì, sức sáng tạo intelektual</p>
+       </div>
+       <div class="insight-box p-4 rounded-xl">
+        <p class="font-semibold mb-2">⚠ Điểm cần cải thiện</p>
+        <p class="text-gray-300">Có thể quá sâu vào suy nghĩ, khó thích ứng với thay đổi, thiếu thực tế đôi khi</p>
+       </div>
+       <div class="insight-box p-4 rounded-xl">
+        <p class="font-semibold mb-2">💡 Lời khuyên</p>
+        <p class="text-gray-300">Kết hợp tư duy logic với thực hành, học cách giao tiếp hiệu quả, giữ cân bằng giữa lý thuyết và thực tế</p>
+       </div>
+      </div>
+     </div>
+     <div id="tab-career" class="tab-content hidden glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-playfair font-bold mb-6">🎯 Ngành Học Phù Hợp</h3>
+      <div class="space-y-4 mb-8">
+       <div class="glass-dark rounded-2xl p-6 border-l-4 border-yellow-400 hover:border-yellow-300 transition-colors card-hover">
+        <div class="flex items-start gap-4">
+         <div class="step-indicator" style="width: 50px; height: 50px; flex-shrink: 0;">
+          1
+         </div>
+         <div class="flex-1">
+          <h4 class="text-lg font-semibold mb-2">Nghiên Cứu &amp; Phát Triển (R&amp;D)</h4>
+          <p class="text-gray-300 mb-3">Phù hợp 95% - Lĩnh vực này yêu cầu tư duy sâu, phân tích chi tiết, và sáng tạo trong giải quyết vấn đề</p>
+          <div class="flex flex-wrap gap-2">
+           <span class="px-3 py-1 rounded-full text-xs bg-yellow-400/20 text-yellow-300 font-semibold">R&amp;D</span> <span class="px-3 py-1 rounded-full text-xs bg-blue-400/20 text-blue-300 font-semibold">Nghiên cứu</span> <span class="px-3 py-1 rounded-full text-xs bg-purple-400/20 text-purple-300 font-semibold">Phân tích</span>
+          </div>
+          <p class="text-xs text-gray-500 mt-3">🎓 Các trường top: Stanford, MIT, Cambridge, Harvard</p>
+         </div>
+        </div>
+       </div>
+       <div class="glass-dark rounded-2xl p-6 border-l-4 border-yellow-400/70 hover:border-yellow-300 transition-colors card-hover">
+        <div class="flex items-start gap-4">
+         <div class="step-indicator" style="width: 50px; height: 50px; flex-shrink: 0; opacity: 0.7;">
+          2
+         </div>
+         <div class="flex-1">
+          <h4 class="text-lg font-semibold mb-2">Data Science &amp; AI</h4>
+          <p class="text-gray-300 mb-3">Phù hợp 90% - Kết hợp logic mạnh mẽ với khả năng sáng tạo để giải quyết những bài toán phức tạp</p>
+          <div class="flex flex-wrap gap-2">
+           <span class="px-3 py-1 rounded-full text-xs bg-yellow-400/20 text-yellow-300 font-semibold">AI/ML</span> <span class="px-3 py-1 rounded-full text-xs bg-cyan-400/20 text-cyan-300 font-semibold">Big Data</span> <span class="px-3 py-1 rounded-full text-xs bg-green-400/20 text-green-300 font-semibold">Analytics</span>
+          </div>
+          <p class="text-xs text-gray-500 mt-3">🎓 Các trường top: Google AI, Carnegie Mellon, UC Berkeley, Oxford</p>
+         </div>
+        </div>
+       </div>
+       <div class="glass-dark rounded-2xl p-6 border-l-4 border-yellow-400/40 hover:border-yellow-300 transition-colors card-hover">
+        <div class="flex items-start gap-4">
+         <div class="step-indicator" style="width: 50px; height: 50px; flex-shrink: 0; opacity: 0.5;">
+          3
+         </div>
+         <div class="flex-1">
+          <h4 class="text-lg font-semibold mb-2">Triết Học &amp; Tâm Lý</h4>
+          <p class="text-gray-300 mb-3">Phù hợp 80% - Khám phá những vấn đề sâu sắc về con người và ý thức</p>
+          <div class="flex flex-wrap gap-2">
+           <span class="px-3 py-1 rounded-full text-xs bg-indigo-400/20 text-indigo-300 font-semibold">Triết học</span> <span class="px-3 py-1 rounded-full text-xs bg-pink-400/20 text-pink-300 font-semibold">Tâm lý</span>
+          </div>
+          <p class="text-xs text-gray-500 mt-3">🎓 Các trường top: Oxford, Harvard Divinity, Chicago, Yale</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="insight-box p-4 rounded-xl">
+       <p class="font-semibold mb-2">💼 Môi trường làm việc lý tưởng</p>
+       <p class="text-gray-300">Các tổ chức nghiên cứu, công ty công nghệ hàng đầu, phòng lab, trung tâm đổi mới (Innovation Hub), hoặc các vị trí độc lập theo đuổi nghiên cứu riêng</p>
+      </div>
+     </div>
+     <div id="tab-countries" class="tab-content hidden glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-playfair font-bold mb-6">🌍 Quốc Gia Du Học Phù Hợp</h3>
+      <div class="space-y-4">
+       <div class="glass-dark rounded-2xl p-6 border-l-4 border-yellow-400 hover:border-yellow-300 transition-colors card-hover">
+        <div class="flex items-start gap-4">
+         <div class="text-5xl">
+          🇬🇧
+         </div>
+         <div class="flex-1">
+          <h4 class="text-lg font-semibold mb-2">Anh Quốc - Top 1 ✭✭✭✭✭</h4>
+          <p class="text-gray-300 mb-3">Truyền thống giáo dục 1000 năm, các trường đã sản sinh ra 120+ nhà khoa học Nobel. Oxford &amp; Cambridge có những chương trình nghiên cứu hàng đầu thế giới.</p>
+          <div class="grid md:grid-cols-2 gap-4 mb-4">
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">Thời gian học</p>
+            <p class="font-semibold">3 năm (Bachelor), 1 năm (Master)</p>
+           </div>
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">Chi phí/năm</p>
+            <p class="font-semibold">£15,000 - £25,000</p>
+           </div>
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">Yêu cầu IELTS</p>
+            <p class="font-semibold">6.5 - 7.5</p>
+           </div>
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">Visa sau tốt nghiệp</p>
+            <p class="font-semibold">2 năm làm việc</p>
+           </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-3">
+           <span class="px-3 py-1 rounded-full text-xs bg-yellow-400/20 text-yellow-300">Oxford</span> <span class="px-3 py-1 rounded-full text-xs bg-blue-400/20 text-blue-300">Cambridge</span> <span class="px-3 py-1 rounded-full text-xs bg-purple-400/20 text-purple-300">LSE</span> <span class="px-3 py-1 rounded-full text-xs bg-green-400/20 text-green-300">Imperial</span>
+          </div>
+          <p class="text-sm text-gray-400">✓ Phù hợp do: Nền tảng giáo dục mạnh, thích nghi với môi trường cạnh tranh cao, giao tiếp tiếng Anh tốt</p>
+         </div>
+        </div>
+       </div>
+       <div class="glass-dark rounded-2xl p-6 border-l-4 border-yellow-400/70 hover:border-yellow-300 transition-colors card-hover">
+        <div class="flex items-start gap-4">
+         <div class="text-5xl">
+          🇺🇸
+         </div>
+         <div class="flex-1">
+          <h4 class="text-lg font-semibold mb-2">Hoa Kỳ - Top 2 ✭✭✭✭✭</h4>
+          <p class="text-gray-300 mb-3">Hệ thống giáo dục linh hoạt nhất thế giới với 4,000+ đại học. MIT, Stanford, Harvard dẫn đầu trong nghiên cứu khoa học và công nghệ.</p>
+          <div class="grid md:grid-cols-2 gap-4 mb-4">
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">Thời gian học</p>
+            <p class="font-semibold">4 năm (Bachelor)</p>
+           </div>
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">Chi phí/năm</p>
+            <p class="font-semibold">$40,000 - $80,000</p>
+           </div>
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">Yêu cầu TOEFL</p>
+            <p class="font-semibold">100+</p>
+           </div>
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">OPT sau tốt nghiệp</p>
+            <p class="font-semibold">3 năm làm việc</p>
+           </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-3">
+           <span class="px-3 py-1 rounded-full text-xs bg-red-400/20 text-red-300">MIT</span> <span class="px-3 py-1 rounded-full text-xs bg-orange-400/20 text-orange-300">Stanford</span> <span class="px-3 py-1 rounded-full text-xs bg-cyan-400/20 text-cyan-300">Harvard</span> <span class="px-3 py-1 rounded-full text-xs bg-green-400/20 text-green-300">Princeton</span>
+          </div>
+          <p class="text-sm text-gray-400">✓ Phù hợp do: Tự do lựa chọn chuyên ngành, hệ thống học phí hỗ trợ, cơ hội OPT dài</p>
+         </div>
+        </div>
+       </div>
+       <div class="glass-dark rounded-2xl p-6 border-l-4 border-yellow-400/40 hover:border-yellow-300 transition-colors card-hover">
+        <div class="flex items-start gap-4">
+         <div class="text-5xl">
+          🇩🇪
+         </div>
+         <div class="flex-1">
+          <h4 class="text-lg font-semibold mb-2">Đức - Top 3 ✭✭✭✭⭐</h4>
+          <p class="text-gray-300 mb-3">Giáo dục miễn phí/rẻ cho quốc tế, đặc biệt trong STEM. Munich &amp; Berlin là những trung tâm nghiên cứu hàng đầu châu Âu.</p>
+          <div class="grid md:grid-cols-2 gap-4 mb-4">
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">Học phí</p>
+            <p class="font-semibold">Gần như miễn phí</p>
+           </div>
+           <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-gray-400">Chi phí sống</p>
+            <p class="font-semibold">€800 - 1200/tháng</p>
+           </div>
+          </div>
+          <p class="text-sm text-gray-400">✓ Phù hợp do: Học phí rẻ, cơ hội công việc sau tốt, cộng đồng sinh viên quốc tế lớn</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div id="tab-timeline" class="tab-content hidden glass-card rounded-2xl p-8 mb-8">
+      <h3 class="text-2xl font-playfair font-bold mb-6">📅 Lộ Trình Du Học Từng Bước</h3>
+      <div id="timeline-container" class="space-y-6">
+       <!-- Timeline items will be generated by JS -->
+      </div>
+      <div class="insight-box p-4 rounded-xl mt-8">
+       <p class="font-semibold mb-2">📌 Lưu ý quan trọng</p>
+       <p class="text-gray-300">Lộ trình trên chỉ mang tính tham khảo. Bạn nên liên hệ với các chuyên gia tư vấn du học để có kế hoạch chi tiết theo mục tiêu cụ thể của mình.</p>
+      </div>
+     </div><!-- CTA Section -->
+     <div class="glass-card rounded-2xl p-8 text-center mb-8 slide-up" style="animation-delay: 0.6s;">
+      <h3 class="text-2xl font-playfair font-bold mb-3">🎯 Muốn nhận lộ trình chi tiết từ chuyên gia?</h3>
+      <p class="text-gray-300 mb-8 text-lg">Đội ngũ tư vấn viên hàng đầu sẽ hỗ trợ bạn xây dựng kế hoạch du học toàn diện</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-6">
+       <button id="generate-pdf-btn" class="btn-primary text-gray-900 font-bold py-4 px-8 rounded-2xl flex items-center justify-center gap-2 flex-1 sm:flex-none"> <span>📄</span> Tải báo cáo PDF (Gửi Email) </button> <button id="request-consultation-btn" class="glass-card hover:bg-white/20 text-white font-bold py-4 px-8 rounded-2xl flex items-center justify-center gap-2 flex-1 sm:flex-none transition-all"> <span>👨‍🏫</span> Đặt lịch tư vấn 1-1 </button>
+      </div>
+      <div class="flex justify-center gap-4 flex-wrap">
+       <button id="share-result-btn" class="flex items-center gap-2 text-sm text-gray-300 hover:text-yellow-400 transition-colors font-semibold"> <span>📱</span> Chia sẻ kết quả </button> <button id="start-over-btn" class="flex items-center gap-2 text-sm text-gray-300 hover:text-yellow-400 transition-colors font-semibold"> <span>🔄</span> Làm lại </button>
+      </div><!-- HTO Group Branding Footer -->
+      <div class="mt-8 pt-6 border-t border-white/10">
+       <div class="flex items-center justify-center gap-3"><img src="https://res.cloudinary.com/djyq3kmgb/image/upload/v1771898961/Logo_HTO_GROUPpng-02_2_fpe7wl.png" alt="HTO Group Logo" loading="lazy" class="h-8 w-auto" onerror="console.error('Logo failed to load:', this.src); this.style.display='none';">
+        <p class="text-xs text-gray-400">© 2024 <span id="footer-company" class="text-yellow-400 font-semibold">HTO Group</span> - Đơn vị chuyên tư vấn du học hàng đầu</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Toast Notification -->
+   <div id="toast" class="fixed bottom-6 right-6 glass-card rounded-2xl p-6 transform translate-y-32 opacity-0 transition-all duration-300 z-50 max-w-sm shadow-2xl">
+    <div class="flex items-start gap-4">
+     <span id="toast-icon" class="text-3xl flex-shrink-0">✅</span>
+     <div>
+      <p id="toast-title" class="font-bold text-lg">Thành công!</p>
+      <p id="toast-message" class="text-sm text-gray-300">Dữ liệu đã được lưu</p>
+     </div><button id="close-toast-btn" class="text-gray-400 hover:text-white ml-4">✕</button>
+    </div>
+   </div><!-- Consultation Modal -->
+   <div id="consultation-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden">
+    <div class="glass-card rounded-3xl p-8 max-w-md w-full mx-4 slide-up border-2 border-yellow-400/30">
+     <div class="text-center mb-6">
+      <div class="w-24 h-24 rounded-full gold-gradient flex items-center justify-center mx-auto mb-4 text-5xl glow-animation">
+       👨‍🏫
+      </div>
+      <h3 class="text-2xl font-playfair font-bold">Đăng ký tư vấn</h3>
+      <p class="text-gray-300 mt-2">Chuyên gia sẽ liên hệ bạn trong 24h</p>
+     </div>
+     <form id="consultation-form" class="space-y-4 mb-6">
+      <div>
+       <label class="text-sm font-semibold mb-2 block">Họ tên *</label> <input type="text" id="consultant-name" required placeholder="Nhập họ tên" class="w-full px-4 py-3 rounded-xl input-premium text-white placeholder-gray-500 focus:outline-none">
+      </div>
+      <div>
+       <label class="text-sm font-semibold mb-2 block">Email *</label> <input type="email" id="consultant-email" required placeholder="email@example.com" class="w-full px-4 py-3 rounded-xl input-premium text-white placeholder-gray-500 focus:outline-none">
+      </div>
+      <div>
+       <label class="text-sm font-semibold mb-2 block">SĐT *</label> <input type="tel" id="consultant-phone" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-xl input-premium text-white placeholder-gray-500 focus:outline-none">
+      </div>
+     </form>
+     <div class="space-y-2 mb-6">
+      <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5">
+       <span class="text-green-400">✓</span> <span class="text-sm">Tư vấn 1-1 miễn phí</span>
+      </div>
+      <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5">
+       <span class="text-green-400">✓</span> <span class="text-sm">Lộ trình du học chi tiết</span>
+      </div>
+      <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5">
+       <span class="text-green-400">✓</span> <span class="text-sm">Hỗ trợ hồ sơ &amp; visa</span>
+      </div>
+     </div>
+     <div class="flex gap-3">
+      <button id="close-modal-btn" class="flex-1 py-3 rounded-xl glass-dark hover:bg-white/10 transition-colors font-semibold"> Để sau </button> <button id="confirm-consultation-btn" class="flex-1 py-3 rounded-xl btn-primary text-gray-900 font-bold"> Xác nhận </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script src="script.js"></script>
+ </body>
+</html>

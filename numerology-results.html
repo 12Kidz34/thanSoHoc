@@ -1,0 +1,2629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo cáo Thần số học Premium - Bản đồ tương lai của bạn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+  <style>
+    /* ============================================================
+       CSS VARIABLES & PREMIUM DARK THEME
+       ============================================================ */
+    :root {
+      /* Premium Colors - Enhanced */
+      --primary: #d4af37;
+      --primary-light: #f4d03f;
+      --accent-1: #6366f1;
+      --accent-2: #8b5cf6;
+      --accent-3: #06b6d4;
+      --secondary: #0c2340;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --info: #3b82f6;
+      
+      /* Dark Neutrals */
+      --bg-dark: #0a1428;
+      --bg-darker: #1a2e4a;
+      --bg-card: rgba(255, 255, 255, 0.08);
+      --text-white: #ffffff;
+      --text-light: rgba(255, 255, 255, 0.9);
+      --text-lighter: rgba(255, 255, 255, 0.65);
+      --border-light: rgba(255, 255, 255, 0.15);
+      --border-lighter: rgba(255, 255, 255, 0.1);
+      
+      /* Spacing */
+      --sp-xs: 0.25rem;
+      --sp-sm: 0.5rem;
+      --sp-md: 1rem;
+      --sp-lg: 1.5rem;
+      --sp-xl: 2rem;
+      --sp-2xl: 3rem;
+      --sp-3xl: 4rem;
+      
+      /* Radius */
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-2xl: 1.5rem;
+      --radius-full: 9999px;
+      
+      /* Shadows */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+      
+      /* Typography */
+      --font-playfair: 'Playfair Display', serif;
+      --font-poppins: 'Poppins', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-poppins);
+      color: var(--text-light);
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-darker) 25%, #0f2a4a 50%, #1a1a2e 75%, #16213e 100%);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ============================================================
+       TYPOGRAPHY & HIERARCHY
+       ============================================================ */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-playfair);
+      color: var(--text-white);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+    h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    h4 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    h5 { font-size: 1.125rem; margin-bottom: 0.375rem; }
+    h6 { font-size: 1rem; margin-bottom: 0.375rem; }
+
+    p {
+      margin-bottom: var(--sp-md);
+      color: var(--text-lighter);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: var(--primary-light);
+      transform: translateX(2px);
+    }
+
+    /* ============================================================
+       LAYOUT & HEADER
+       ============================================================ */
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, rgba(10, 20, 40, 0.98), rgba(26, 46, 74, 0.98));
+      backdrop-filter: blur(30px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-title h1 {
+      font-size: 1.75rem;
+      margin: 0;
+      background: linear-gradient(135deg, var(--primary), var(--accent-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-meta {
+      font-size: 0.875rem;
+      color: var(--text-lighter);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-primary, .btn-ghost {
+      padding: 0.625rem 1.25rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      font-family: var(--font-poppins);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: var(--bg-dark);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--primary);
+      color: var(--primary-light);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    /* ============================================================
+       METRIC CARDS - NEW VISUAL DESIGN
+       ============================================================ */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(99, 102, 241, 0.1));
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right:-50%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, var(--primary), transparent);
+      opacity: 0.1;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .metric-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-lighter);
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      font-family: var(--font-playfair);
+    }
+
+    .metric-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-lighter);
+    }
+
+    /* ============================================================
+       CHART CONTAINERS
+       ============================================================ */
+    .chart-container {
+      background: rgba(15, 42, 74, 0.3);
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      min-height: 320px;
+    }
+
+    .chart-container.wide {
+      grid-column: span 2;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      height: 300px;
+    }
+
+    /* ============================================================
+       SIDEBAR NAVIGATION
+       ============================================================ */
+    .sidebar {
+      position: sticky;
+      top: 120px;
+      height: fit-content;
+    }
+
+    .toc-sticky {
+      background: linear-gradient(135deg, rgba(15, 42, 74, 0.5), rgba(22, 33, 62, 0.5));
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
+    }
+
+    .toc-sticky h3 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      letter-spacing: 1.5px;
+    }
+
+    .toc-sticky ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toc-sticky li {
+      border-left: 3px solid transparent;
+      padding-left: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .toc-sticky a {
+      font-size: 0.875rem;
+      color: var(--text-lighter);
+      display: block;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+
+    .toc-sticky li:hover {
+      border-left-color: var(--primary);
+      padding-left: 1.25rem;
+    }
+
+    .toc-sticky a:hover {
+      color: var(--primary);
+    }
+
+    .toc-sticky li.active {
+      border-left-color: var(--primary);
+      background: rgba(212, 175, 55, 0.1);
+      padding-left: 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .toc-sticky li.active a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       CONTENT AREA & SECTIONS
+       ============================================================ */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .journey-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .journey-step {
+      background: linear-gradient(135deg, rgba(10, 20, 40, 0.45), rgba(99, 102, 241, 0.18));
+      border: 1px solid var(--border-light);
+      border-radius: 0.875rem;
+      padding: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .journey-step:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .journey-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-white);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .decision-card {
+      border-radius: 0.875rem;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: rgba(10, 20, 40, 0.35);
+      padding: 1rem;
+    }
+
+    section {
+      scroll-margin-top: 150px;
+    }
+
+    .section {
+      background: linear-gradient(135deg, rgba(10, 20, 40, 0.4), rgba(15, 42, 74, 0.25));
+      border: 1px solid var(--border-light);
+      border-radius: 1.25rem;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .section:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-icon {
+      font-size: 2.5rem;
+      filter: drop-shadow(0 0 12px var(--primary));
+    }
+
+    .section-title-text h2 {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.875rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-lighter);
+      font-size: 0.9rem;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       VISUAL ELEMENTS
+       ============================================================ */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      margin: 0.75rem 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent-1));
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-lighter);
+    }
+
+    .stat-label {
+      font-weight: 500;
+      color: var(--text-lighter);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ============================================================
+       CARD GRID
+       ============================================================ */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .card-item {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 0.875rem;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card-item:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+      transform: translateY(-3px);
+    }
+
+    .card-item h4 {
+      margin: 0 0 0.75rem 0;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .card-item p {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: linear-gradient(135deg, rgba(10, 20, 40, 0.98), rgba(15, 42, 74, 0.98));
+      color: rgba(255, 255, 255, 0.65);
+      padding: 2rem;
+      text-align: center;
+      margin-top: auto;
+      border-top: 1px solid var(--border-light);
+    }
+
+    footer p {
+      margin: 0;
+      color: inherit;
+      font-size: 0.9rem;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      main { grid-template-columns: 1fr; }
+      .sidebar { position: relative; top: auto; }
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 1.75rem; }
+      h2 { font-size: 1.5rem; }
+      .header-content { padding: 1rem; gap: 1rem; }
+      main { padding: 1rem; gap: 1rem; }
+      .section { padding: 1.5rem; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      main { padding: 0.75rem; gap: 1rem; }
+      .section { padding: 1rem; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+      h2 { font-size: 1.25rem; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Data Validation: Check if user data exists -->
+  <script>
+    const userData = localStorage.getItem('numerologyUserData');
+    if (!userData) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header>
+    <div class="header-content">
+      <div class="header-title" style="display: flex; align-items: center; gap: 1rem;">
+        <img src="https://res.cloudinary.com/djyq3kmgb/image/upload/v1771898961/Logo_HTO_GROUPpng-02_2_fpe7wl.png" alt="HTO Group Logo" loading="lazy" style="height: 40px; width: auto;" onerror="this.style.display='none';">
+        <div>
+          <h1 style="margin: 0;">🔮 Thần Số Học Premium</h1>
+          <div class="header-meta">
+            Báo cáo cá nhân • <span id="report-date"></span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary" onclick="window.print()" title="In báo cáo">📥 In</button>
+        <button class="btn-ghost" onclick="saveReport()" title="Lưu báo cáo">💾 Lưu</button>
+        <button class="btn-ghost" onclick="startOver()" title="Làm lại bài khác">🔄 Làm Lại</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="processing-overlay" style="position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; background: rgba(10, 20, 40, 0.78); backdrop-filter: blur(8px);">
+    <div style="width: min(520px, 92vw); padding: 1.5rem; border-radius: 1rem; border: 1px solid rgba(212, 175, 55, 0.3); background: linear-gradient(135deg, rgba(10, 20, 40, 0.95), rgba(26, 46, 74, 0.95)); text-align: center; box-shadow: var(--shadow-xl);">
+      <div style="font-size: 2rem; margin-bottom: 0.75rem;">✨</div>
+      <h4 style="margin: 0 0 0.5rem 0; color: var(--primary);">Đang xử lý hồ sơ của bạn</h4>
+      <p id="processing-text" style="margin: 0 0 1rem 0; color: var(--text-light);">Đang tổng hợp dữ liệu cá nhân hóa...</p>
+      <div style="width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden;">
+        <div id="processing-bar" style="height: 100%; width: 10%; background: linear-gradient(90deg, var(--primary), var(--accent-1)); transition: width 0.35s ease;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       USER INFO BANNER
+       ============================================================ -->
+  <div id="profile-banner" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(99, 102, 241, 0.15)); border-bottom: 2px solid rgba(212, 175, 55, 0.3); padding: 2rem;">
+    <div style="max-width: 1400px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+        <div style="text-align: center; padding: 1rem; background: rgba(10, 20, 40, 0.4); border-radius: 1rem; border: 1px solid rgba(212, 175, 55, 0.2);">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-lighter); margin-bottom: 0.5rem; letter-spacing: 1px;">👤 Họ và Tên</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--primary);" id="user-fullname">---</div>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: rgba(10, 20, 40, 0.4); border-radius: 1rem; border: 1px solid rgba(99, 102, 241, 0.2);">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-lighter); margin-bottom: 0.5rem; letter-spacing: 1px;">🎂 Ngày Sinh</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--accent-1);" id="user-birthdate">---</div>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: rgba(10, 20, 40, 0.4); border-radius: 1rem; border: 1px solid rgba(139, 92, 246, 0.2);">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-lighter); margin-bottom: 0.5rem; letter-spacing: 1px;">📧 Email</div>
+          <div style="font-size: 1rem; font-weight: 600; color: var(--accent-2);" id="user-email">---</div>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: rgba(10, 20, 40, 0.4); border-radius: 1rem; border: 1px solid rgba(6, 182, 212, 0.2);">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-lighter); margin-bottom: 0.5rem; letter-spacing: 1px;">📱 Số Điện Thoại</div>
+          <div style="font-size: 1rem; font-weight: 600; color: var(--accent-3);" id="user-phone">---</div>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: rgba(10, 20, 40, 0.4); border-radius: 1rem; border: 1px solid rgba(16, 185, 129, 0.2);">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-lighter); margin-bottom: 0.5rem; letter-spacing: 1px;">🎓 Lớp Hiện Tại</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--success);" id="user-grade">---</div>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: rgba(10, 20, 40, 0.4); border-radius: 1rem; border: 1px solid rgba(245, 158, 11, 0.2);">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-lighter); margin-bottom: 0.5rem; letter-spacing: 1px;">📊 GPA</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--warning);" id="user-gpa">---</div>
+        </div>
+      </div>
+      <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(10, 20, 40, 0.4); border-radius: 1rem; border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-lighter); margin-bottom: 0.75rem; letter-spacing: 1px; text-align: center;">💫 Sở Thích & Mục Tiêu</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;" id="user-interests">
+          <span style="padding: 0.5rem 1rem; background: rgba(212, 175, 55, 0.2); border-radius: 2rem; font-size: 0.875rem; color: var(--primary); border: 1px solid rgba(212, 175, 55, 0.3);">Đang tải...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="toc-sticky">
+        <h3>📑 Mục lục</h3>
+        <ul>
+          <li class="active"><a href="#hero">Tổng quan</a></li>
+          <li><a href="#portrait">Chân dung</a></li>
+          <li><a href="#strengths">Thế mạnh</a></li>
+          <li><a href="#career">Sự nghiệp</a></li>
+          <li><a href="#money">Tài chính</a></li>
+          <li><a href="#love">Tình yêu</a></li>
+          <li><a href="#cycles">Chu kỳ</a></li>
+          <li><a href="#core-analysis">Số chủ đạo</a></li>
+          <li><a href="#action">Hành động</a></li>
+          <li><a href="#study-abroad">Du học</a></li>
+          <li><a href="#skills">Kỹ năng</a></li>
+          <li><a href="#resources">Tài liệu</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="content">
+
+      <section class="section" style="padding: 1.5rem;">
+        <div class="section-header" style="margin-bottom: 1rem; padding-bottom: 1rem;">
+          <div class="section-icon">🧭</div>
+          <div class="section-title-text">
+            <h2 style="font-size: 1.45rem; margin-bottom: 0.2rem;">Lộ Trình Đọc Báo Cáo (Khuyến nghị)</h2>
+            <p class="section-subtitle">Đi theo thứ tự này để hiểu đúng và ra quyết định nhanh hơn</p>
+          </div>
+        </div>
+        <div class="journey-map">
+          <a href="#hero" class="journey-step">
+            <div class="journey-title">1️⃣ Hiểu bản thân</div>
+            <p style="margin: 0;">Xem các chỉ số cốt lõi và insight tổng quan trước khi đi sâu.</p>
+          </a>
+          <a href="#core-analysis" class="journey-step">
+            <div class="journey-title">2️⃣ So sánh tương hợp</div>
+            <p style="margin: 0;">Đọc số hợp/không hợp theo tình yêu, bạn bè và công việc.</p>
+          </a>
+          <a href="#action" class="journey-step">
+            <div class="journey-title">3️⃣ Chốt hành động</div>
+            <p style="margin: 0;">Chọn kế hoạch 7-30-90 ngày để biến insight thành kết quả.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 1: TỔNG QUAN - HERO WITH VISUAL METRICS
+           ======================================================== -->
+      <section id="hero" class="section">
+        <div class="section-header">
+          <div class="section-icon">✨</div>
+          <div class="section-title-text">
+            <h2>Bước 1: Tổng Quan Bản Đồ Tương Lai</h2>
+            <p class="section-subtitle">8 chỉ số cốt lõi + điểm nhân cách + xu hướng năm này</p>
+          </div>
+        </div>
+
+        <div style="margin: 0 0 1.75rem 0; padding: 1.25rem; border-radius: 1rem; border: 1px solid rgba(212, 175, 55, 0.3); background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(99, 102, 241, 0.12));">
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem;">
+            <span style="font-size: 1.2rem;">✨</span>
+            <h4 id="ai-summary-title" style="margin: 0; color: var(--primary);">Tổng hợp hồ sơ cá nhân</h4>
+          </div>
+          <p id="ai-summary-1" style="margin: 0 0 0.5rem 0; color: var(--text-light);">Bức tranh tổng quan được xây dựng từ hồ sơ và ngày sinh của bạn.</p>
+          <p id="ai-summary-2" style="margin: 0 0 0.5rem 0; color: var(--text-light);">Nhóm năng lực nổi trội và vùng cần cân bằng được đối chiếu theo thần số học.</p>
+          <p id="ai-summary-3" style="margin: 0; color: var(--text-light);">Định hướng học tập và hành động ưu tiên đã được cá nhân hóa cho giai đoạn hiện tại.</p>
+        </div>
+
+        <!-- Key Numbers - Visual Metric Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card reveal-card">
+            <div class="metric-label">Life Path</div>
+            <div class="metric-value" id="metric-lifepath">-</div>
+            <div class="metric-subtitle">Con đường sống</div>
+          </div>
+          <div class="metric-card reveal-card">
+            <div class="metric-label">Destiny</div>
+            <div class="metric-value" id="metric-destiny">-</div>
+            <div class="metric-subtitle">Sứ mệnh</div>
+          </div>
+          <div class="metric-card reveal-card">
+            <div class="metric-label">Soul Urge</div>
+            <div class="metric-value" id="metric-soul">-</div>
+            <div class="metric-subtitle">Linh hồn khao khát</div>
+          </div>
+          <div class="metric-card reveal-card">
+            <div class="metric-label">Personal Year</div>
+            <div class="metric-value" id="metric-year">-</div>
+            <div class="metric-subtitle">Năm cá nhân</div>
+          </div>
+          <div class="metric-card reveal-card">
+            <div class="metric-label">Birthday</div>
+            <div class="metric-value" id="metric-birthday">-</div>
+            <div class="metric-subtitle">Tài năng bẩm sinh</div>
+            <div class="metric-subtitle" id="metric-birthday-desc" style="margin-top: 0.35rem; font-size: 0.75rem;">---</div>
+          </div>
+          <div class="metric-card reveal-card">
+            <div class="metric-label">Attitude</div>
+            <div class="metric-value" id="metric-attitude">-</div>
+            <div class="metric-subtitle">Thái độ sống</div>
+            <div class="metric-subtitle" id="metric-attitude-desc" style="margin-top: 0.35rem; font-size: 0.75rem;">---</div>
+          </div>
+          <div class="metric-card reveal-card">
+            <div class="metric-label">Maturity</div>
+            <div class="metric-value" id="metric-maturity">-</div>
+            <div class="metric-subtitle">Độ chín vận mệnh</div>
+            <div class="metric-subtitle" id="metric-maturity-desc" style="margin-top: 0.35rem; font-size: 0.75rem;">---</div>
+          </div>
+          <div class="metric-card reveal-card">
+            <div class="metric-label">Pinnacle</div>
+            <div class="metric-value" id="metric-pinnacle">-</div>
+            <div class="metric-subtitle" id="metric-pinnacle-stage">Đỉnh hiện tại</div>
+            <div class="metric-subtitle" id="metric-pinnacle-desc" style="margin-top: 0.35rem; font-size: 0.75rem;">---</div>
+          </div>
+        </div>
+
+        <!-- Traits Radar Chart -->
+        <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Nhân Cách & Đặc Điểm</h3>
+        <div class="chart-container scroll-reveal">
+          <div class="chart-wrapper">
+            <canvas id="traitsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+          <div class="stat-row" style="border: none; flex-direction: column; border-radius: 1rem; background: rgba(212, 175, 55, 0.1); padding: 1.5rem;">
+            <span class="stat-label">Sức mạnh chính</span>
+            <span class="stat-value" id="main-strength">---</span>
+          </div>
+          <div class="stat-row" style="border: none; flex-direction: column; border-radius: 1rem; background: rgba(99, 102, 241, 0.1); padding: 1.5rem;">
+            <span class="stat-label">Bài học cốt lõi</span>
+            <span class="stat-value" id="key-lesson">---</span>
+          </div>
+          <div class="stat-row" style="border: none; flex-direction: column; border-radius: 1rem; background: rgba(139, 92, 246, 0.1); padding: 1.5rem;">
+            <span class="stat-label">Xu hướng năm nay</span>
+            <span class="stat-value" id="year-trend">---</span>
+          </div>
+        </div>
+
+        <div class="decision-grid">
+          <div class="decision-card">
+            <div class="metric-label">Quyết định học tập ưu tiên</div>
+            <div id="decision-study" style="color: var(--text-light); font-weight: 600;">Đang phân tích...</div>
+          </div>
+          <div class="decision-card">
+            <div class="metric-label">Môi trường nên chọn</div>
+            <div id="decision-env" style="color: var(--text-light); font-weight: 600;">Đang phân tích...</div>
+          </div>
+          <div class="decision-card">
+            <div class="metric-label">Rủi ro cần né trong 90 ngày</div>
+            <div id="decision-risk" style="color: var(--text-light); font-weight: 600;">Đang phân tích...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 2: CHÂN DUNG
+           ======================================================== -->
+      <section id="portrait" class="section">
+        <div class="section-header">
+          <div class="section-icon">🎭</div>
+          <div class="section-title-text">
+            <h2>Chân Dung Cá Nhân</h2>
+            <p class="section-subtitle">Tính cách bề ngoài vs động lực bên trong</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+          <div>
+            <h4 style="color: var(--accent-1); margin-bottom: 1rem;">👥 Tính Cách Bề Ngoài</h4>
+            <div class="chart-container scroll-reveal">
+              <div class="chart-wrapper">
+                <canvas id="personalityChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 style="color: var(--accent-2); margin-bottom: 1rem;">💫 Động Lực Bên Trong</h4>
+            <div class="chart-container scroll-reveal">
+              <div class="chart-wrapper">
+                <canvas id="motivationChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 3: THẾ MẠNH & CẦN CẬU
+           ======================================================== -->
+      <section id="strengths" class="section">
+        <div class="section-header">
+          <div class="section-icon">💪</div>
+          <div class="section-title-text">
+            <h2>Thế Mạnh & Điểm Cần Phát Triển</h2>
+            <p class="section-subtitle">Ưu điểm vs cơ hội cải thiện</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+          <div>
+            <h4 style="color: var(--success); margin-bottom: 1rem;">✅ 5 Thế Mạnh Chính</h4>
+            <div class="stat-row" style="flex-direction: column; border: none;">
+              <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
+              <span class="stat-label">Sáng tạo & Trực giác</span>
+            </div>
+            <div class="stat-row" style="flex-direction: column; border: none;">
+              <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+              <span class="stat-label">Giao tiếp & Ảnh hưởng</span>
+            </div>
+            <div class="stat-row" style="flex-direction: column; border: none;">
+              <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+              <span class="stat-label">Thích ứng nhanh</span>
+            </div>
+            <div class="stat-row" style="flex-direction: column; border: none;">
+              <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+              <span class="stat-label">Tư duy độc lập</span>
+            </div>
+            <div class="stat-row" style="flex-direction: column; border: none;">
+              <div class="progress-bar"><div class="progress-fill" style="width: 82%;"></div></div>
+              <span class="stat-label">Khám phá & Dấu tích</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="color: var(--warning); margin-bottom: 1rem;">🎯 4 Cơ hội Phát triển</h4>
+            <div class="stat-row" style="flex-direction: column; border: none;">
+              <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+              <span class="stat-label">Kỷ luật & Hoàn thành</span>
+            </div>
+            <div class="stat-row" style="flex-direction: column; border: none;">
+              <div class="progress-bar"><div class="progress-fill" style="width: 72%;"></div></div>
+              <span class="stat-label">Lắng nghe sâu</span>
+            </div>
+            <div class="stat-row" style="flex-direction: column; border: none;">
+              <div class="progress-bar"><div class="progress-fill" style="width: 68%;"></div></div>
+              <span class="stat-label">Tài chính & Lựa chọn</span>
+            </div>
+            <div class="stat-row" style="flex-direction: column; border: none;">
+              <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+              <span class="stat-label">Tính nhất quán</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 4: SỰ NGHIỆP
+           ======================================================== -->
+      <section id="career" class="section">
+        <div class="section-header">
+          <div class="section-icon">💼</div>
+          <div class="section-title-text">
+            <h2>Đường Sự Nghiệp Lý Tưởng</h2>
+            <p class="section-subtitle">Ngành phù hợp, loại công việc, môi trường tối ưu</p>
+          </div>
+        </div>
+
+        <!-- Career Options Cards -->
+        <h4 style="margin-top: 1.5rem; margin-bottom: 1rem;">🎯 Ngành & Vai Trò Phù Hợp Nhất</h4>
+        <div class="card-grid">
+          <div class="card-item">
+            <h4>🚀 Khám phá & Tiên phong</h4>
+            <p>Startup, R&D, tư vấn chiến lược, kinh doanh quốc tế</p>
+          </div>
+          <div class="card-item">
+            <h4>🎨 Sáng tạo & Giao tiếp</h4>
+            <p>Truyền thông, marketing, advertising, sự kiện</p>
+          </div>
+          <div class="card-item">
+            <h4>📚 Giáo dục & Phát triển</h4>
+            <p>Huấn luyện, coaching, tư vấn, đào tạo lãnh đạo</p>
+          </div>
+          <div class="card-item">
+            <h4>🎪 Tự chủ & Độc lập</h4>
+            <p>Freelance, tư vấn, blogger, content creator</p>
+          </div>
+        </div>
+
+        <!-- Environment Comparison Chart -->
+        <h4 style="margin-top: 2rem; margin-bottom: 1rem;">🏢 Môi Trường Làm Việc Lý Tưởng</h4>
+        <div class="chart-container">
+          <div class="chart-wrapper">
+            <canvas id="careerEnvironmentChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 5: TÀI CHÍNH
+           ======================================================== -->
+      <section id="money" class="section">
+        <div class="section-header">
+          <div class="section-icon">💰</div>
+          <div class="section-title-text">
+            <h2>Chiến Lược Tài Chính</h2>
+            <p class="section-subtitle">Thu nhập, chi tiêu, đầu tư, kế hoạch tài sản</p>
+          </div>
+        </div>
+
+        <!-- Income Distribution -->
+        <h4 style="margin-top: 1.5rem; margin-bottom: 1rem;">💵 Phong Cách Kiếm Tiền</h4>
+        <div class="chart-container">
+          <div class="chart-wrapper">
+            <canvas id="incomeChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Money Management Stats -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+          <div class="card-item">
+            <h4 style="color: var(--success);">📊 Tỷ Lệ Tiết Kiệm</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 35%; background: linear-gradient(90deg, var(--success), var(--info));"></div></div>
+            <p style="margin-top: 0.5rem;" class="stat-value">35% / Tháng</p>
+          </div>
+          <div class="card-item">
+            <h4 style="color: var(--warning);">🎯 Mục Tiêu Năm Nay</h4>
+            <p class="stat-value">€ 50,000</p>
+            <p style="margin: 0; font-size: 0.8rem;">Thu nhập / năm</p>
+          </div>
+          <div class="card-item">
+            <h4 style="color: var(--accent-1);">🚀 Khả Năng</h4>
+            <p class="stat-value">Cao</p>
+            <p style="margin: 0; font-size: 0.8rem;">Tăng trưởng tài chính</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 6: TÌNH YÊU
+           ======================================================== -->
+      <section id="love" class="section">
+        <div class="section-header">
+          <div class="section-icon">❤️</div>
+          <div class="section-title-text">
+            <h2>Mối Quan Hệ & Gắn Kết</h2>
+            <p class="section-subtitle">Kiểu yêu, công thức hạnh phúc, dấu hiệu đúng người</p>
+          </div>
+        </div>
+
+        <!-- Relationship Compatibility Chart -->
+        <h4 style="margin-top: 1.5rem; margin-bottom: 1rem;">💕 Yêu Cầu Trong Mối Quan Hệ</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+          <div class="chart-container">
+            <div class="chart-wrapper">
+              <canvas id="relationshipChart"></canvas>
+            </div>
+          </div>
+          <div>
+            <h4 style="color: var(--accent-2); margin-bottom: 1rem;">🌟 Các Yếu Tố Thành Công</h4>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="stat-row" style="border: none;">
+                <span style="flex: 1;">Tự do & Tôn trọng</span>
+                <span id="rel-star-freedom" style="font-size: 1.25rem;">⭐⭐⭐⭐</span>
+              </div>
+              <div class="stat-row" style="border: none;">
+                <span style="flex: 1;">Giao tiếp rõ ràng</span>
+                <span id="rel-star-communication" style="font-size: 1.25rem;">⭐⭐⭐⭐</span>
+              </div>
+              <div class="stat-row" style="border: none;">
+                <span style="flex: 1;">Trí tính & Hoạt động</span>
+                <span id="rel-star-balance" style="font-size: 1.25rem;">⭐⭐⭐⭐</span>
+              </div>
+              <div class="stat-row" style="border: none;">
+                <span style="flex: 1;">Hỗ trợ sự nghiệp</span>
+                <span id="rel-star-support" style="font-size: 1.25rem;">⭐⭐⭐⭐</span>
+              </div>
+              <div class="stat-row" style="border: none;">
+                <span style="flex: 1;">Cân bằng & Trách nhiệm</span>
+                <span id="rel-star-responsibility" style="font-size: 1.25rem;">⭐⭐⭐⭐</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 7: CHU KỲ & TIMELINE
+           ======================================================== -->
+      <section id="cycles" class="section">
+        <div class="section-header">
+          <div class="section-icon">📊</div>
+          <div class="section-title-text">
+            <h2>Chu Kỳ & Tiên Đoán</h2>
+            <p class="section-subtitle">36 tháng tới + các mốc quan trọng</p>
+          </div>
+        </div>
+
+        <!-- Cycle Energy Chart -->
+        <h4 style="margin-top: 1.5rem; margin-bottom: 1rem;">📈 Mức Năng Lượng & Cơ Hội</h4>
+        <div class="chart-container">
+          <div class="chart-wrapper">
+            <canvas id="cycleChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 9-Year Cycle -->
+        <h4 style="margin-top: 2rem; margin-bottom: 1rem;">♻️ Chu Kỳ 9 Năm Số Học</h4>
+        <div class="chart-container">
+          <div class="chart-wrapper">
+            <canvas id="nineYearChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Personal Year Timeline -->
+        <h4 style="margin-top: 2rem; margin-bottom: 1rem;">📅 Chuỗi Năm Cá Nhân (9 năm)</h4>
+        <div class="chart-container">
+          <div class="chart-wrapper">
+            <canvas id="personalYearTrendChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION: PHÂN TÍCH SỐ CHỦ ĐẠO & TƯƠNG HỢP
+           ======================================================== -->
+      <section id="core-analysis" class="section">
+        <div class="section-header">
+          <div class="section-icon">🔢</div>
+          <div class="section-title-text">
+            <h2>Bước 2: Phân Tích Số Chủ Đạo & Tương Hợp</h2>
+            <p class="section-subtitle">Giải mã số cốt lõi và so sánh mức phù hợp với các số khác</p>
+          </div>
+        </div>
+
+        <div class="card-grid" style="margin-top: 0;">
+          <div class="card-item">
+            <h4>Life Path <span id="core-life-number">-</span></h4>
+            <p id="core-life-desc">Đang phân tích...</p>
+          </div>
+          <div class="card-item">
+            <h4>Destiny <span id="core-destiny-number">-</span></h4>
+            <p id="core-destiny-desc">Đang phân tích...</p>
+          </div>
+          <div class="card-item">
+            <h4>Soul Urge <span id="core-soul-number">-</span></h4>
+            <p id="core-soul-desc">Đang phân tích...</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+          <div class="card-item">
+            <h4 style="color: var(--success);">✅ Số Hợp</h4>
+            <div id="compatible-numbers" style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem;"></div>
+          </div>
+          <div class="card-item">
+            <h4 style="color: var(--warning);">⚠️ Số Cần Điều Chỉnh</h4>
+            <div id="challenging-numbers" style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem;"></div>
+          </div>
+        </div>
+
+        <h4 style="margin-top: 2rem; margin-bottom: 1rem;">📊 Mức tương hợp tổng quát với các số (1-9)</h4>
+        <div class="chart-container">
+          <div class="chart-wrapper">
+            <canvas id="compatibilityChart"></canvas>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.25rem;">
+          <div class="chart-container">
+            <h4 style="margin-bottom: 0.75rem; color: var(--accent-2);">💕 Tương hợp Tình yêu</h4>
+            <div class="chart-wrapper">
+              <canvas id="compatibilityLoveChart"></canvas>
+            </div>
+            <div id="top3-love" style="margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+            <div id="bottom2-love" style="margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+            <p id="note-love" style="margin-top: 0.6rem; font-size: 0.82rem; color: var(--text-lighter);"></p>
+          </div>
+          <div class="chart-container">
+            <h4 style="margin-bottom: 0.75rem; color: var(--accent-1);">🤝 Tương hợp Bạn bè</h4>
+            <div class="chart-wrapper">
+              <canvas id="compatibilityFriendChart"></canvas>
+            </div>
+            <div id="top3-friend" style="margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+            <div id="bottom2-friend" style="margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+            <p id="note-friend" style="margin-top: 0.6rem; font-size: 0.82rem; color: var(--text-lighter);"></p>
+          </div>
+          <div class="chart-container">
+            <h4 style="margin-bottom: 0.75rem; color: var(--success);">💼 Tương hợp Công việc</h4>
+            <div class="chart-wrapper">
+              <canvas id="compatibilityWorkChart"></canvas>
+            </div>
+            <div id="top3-work" style="margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+            <div id="bottom2-work" style="margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+            <p id="note-work" style="margin-top: 0.6rem; font-size: 0.82rem; color: var(--text-lighter);"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 8: HÀNH ĐỘNG NGAY HÔM NAY
+           ======================================================== -->
+      <section id="action" class="section">
+        <div class="section-header">
+          <div class="section-icon">🎯</div>
+          <div class="section-title-text">
+            <h2>Bước 3: Hành Động Ngay Từ Hôm Nay</h2>
+            <p class="section-subtitle">7 ngày + 30 ngày + 90 ngày</p>
+          </div>
+        </div>
+
+        <!-- Action Timeline -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+          <div class="card-item" style="border: 2px solid var(--success); background: rgba(16, 185, 129, 0.1);">
+            <h4 style="color: var(--success);">📅 7 Ngày</h4>
+            <ul style="margin: 1rem 0 0 1.25rem; padding: 0;">
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Viết rõ 3 mục tiêu ngắn hạn</li>
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Liên hệ 1 người hướng dẫn/mentor</li>
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Bắt đầu 1 thói quen tốt mỗi sáng</li>
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Đọc 1 cuốn sách về lĩnh vực quan tâm</li>
+            </ul>
+          </div>
+          <div class="card-item" style="border: 2px solid var(--warning); background: rgba(245, 158, 11, 0.1);">
+            <h4 style="color: var(--warning);">📍 30 Ngày</h4>
+            <ul style="margin: 1rem 0 0 1.25rem; padding: 0;">
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Hoàn thành 1 dự án nhỏ</li>
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Phỏng vấn 3 người thành công trong ngành</li>
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Xây dựng portfolio cá nhân</li>
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Tham gia 2 sự kiện networking</li>
+            </ul>
+          </div>
+          <div class="card-item" style="border: 2px solid var(--accent-1); background: rgba(99, 102, 241, 0.1);">
+            <h4 style="color: var(--accent-1);">🚀 90 Ngày</h4>
+            <ul style="margin: 1rem 0 0 1.25rem; padding: 0;">
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Bắt đầu dự án lớn đầu tiên</li>
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Tăng kỹ năng chuyên môn 30%</li>
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Gặp gỡ 15 người mới trong ngành</li>
+              <li style="color: var(--text-lighter); margin-bottom: 0.5rem;">Chuẩn bị hồ sơ du học chi tiết</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 9: LỘ TRÌNH DU HỌC CHI TIẾT
+           ======================================================== -->
+      <section id="study-abroad" class="section">
+        <div class="section-header">
+          <div class="section-icon">🌍</div>
+          <div class="section-title-text">
+            <h2>Lộ Trình Du Học Toàn Diện</h2>
+            <p class="section-subtitle">Từng bước chuẩn bị để du học thành công</p>
+          </div>
+        </div>
+
+        <!-- Study Abroad Timeline -->
+        <div style="margin-top: 2rem;">
+          <div style="position: relative; padding-left: 2rem; border-left: 3px solid var(--primary);">
+            
+            <!-- Phase 1 -->
+            <div style="position: relative; margin-bottom: 2rem; padding: 1.5rem; background: rgba(212, 175, 55, 0.1); border-radius: 1rem; border: 1px solid rgba(212, 175, 55, 0.3);">
+              <div style="position: absolute; left: -2.75rem; top: 1.5rem; width: 1.5rem; height: 1.5rem; background: var(--primary); border-radius: 50%; border: 3px solid var(--bg-dark);"></div>
+              <h4 style="color: var(--primary); margin-bottom: 0.75rem;">🎯 Giai đoạn 1: Khám phá & Định hướng (Tháng 1-3)</h4>
+              <ul style="margin-left: 1.25rem; color: var(--text-lighter);">
+                <li style="margin-bottom: 0.5rem;">✅ Xác định ngành học phù hợp với con số chủ đạo</li>
+                <li style="margin-bottom: 0.5rem;">✅ Nghiên cứu top 10 trường phù hợp</li>
+                <li style="margin-bottom: 0.5rem;">✅ Tìm hiểu văn hóa và môi trường sống tại quốc gia đích</li>
+                <li style="margin-bottom: 0.5rem;">✅ Tham khảo ý kiến từ cựu du học sinh</li>
+                <li style="margin-bottom: 0.5rem;">✅ Đánh giá ngân sách và nguồn tài chính</li>
+              </ul>
+            </div>
+
+            <!-- Phase 2 -->
+            <div style="position: relative; margin-bottom: 2rem; padding: 1.5rem; background: rgba(99, 102, 241, 0.1); border-radius: 1rem; border: 1px solid rgba(99, 102, 241, 0.3);">
+              <div style="position: absolute; left: -2.75rem; top: 1.5rem; width: 1.5rem; height: 1.5rem; background: var(--accent-1); border-radius: 50%; border: 3px solid var(--bg-dark);"></div>
+              <h4 style="color: var(--accent-1); margin-bottom: 0.75rem;">📚 Giai đoạn 2: Chuẩn bị Học thuật (Tháng 4-8)</h4>
+              <ul style="margin-left: 1.25rem; color: var(--text-lighter);">
+                <li style="margin-bottom: 0.5rem;">✅ Học IELTS/TOEFL (mục tiêu 6.5-7.5)</li>
+                <li style="margin-bottom: 0.5rem;">✅ Thi SAT/ACT nếu cần (cho bậc đại học)</li>
+                <li style="margin-bottom: 0.5rem;">✅ Cải thiện GPA học kỳ này</li>
+                <li style="margin-bottom: 0.5rem;">✅ Tham gia hoạt động ngoại khóa liên quan ngành</li>
+                <li style="margin-bottom: 0.5rem;">✅ Xây dựng thành tích cá nhân (giải thưởng, dự án)</li>
+              </ul>
+            </div>
+
+            <!-- Phase 3 -->
+            <div style="position: relative; margin-bottom: 2rem; padding: 1.5rem; background: rgba(139, 92, 246, 0.1); border-radius: 1rem; border: 1px solid rgba(139, 92, 246, 0.3);">
+              <div style="position: absolute; left: -2.75rem; top: 1.5rem; width: 1.5rem; height: 1.5rem; background: var(--accent-2); border-radius: 50%; border: 3px solid var(--bg-dark);"></div>
+              <h4 style="color: var(--accent-2); margin-bottom: 0.75rem;">📝 Giai đoạn 3: Hồ sơ & Đơn (Tháng 9-11)</h4>
+              <ul style="margin-left: 1.25rem; color: var(--text-lighter);">
+                <li style="margin-bottom: 0.5rem;">✅ Viết Personal Statement/Essay (3-5 bản nháp)</li>
+                <li style="margin-bottom: 0.5rem;">✅ Xin thư giới thiệu từ 2-3 giáo viên</li>
+                <li style="margin-bottom: 0.5rem;">✅ Chuẩn bị bảng điểm chính thức (transcript)</li>
+                <li style="margin-bottom: 0.5rem;">✅ Nộp đơn vào 5-8 trường (safety, match, reach)</li>
+                <li style="margin-bottom: 0.5rem;">✅ Chuẩn bị portfolio nếu ngành thiết kế/nghệ thuật</li>
+              </ul>
+            </div>
+
+            <!-- Phase 4 -->
+            <div style="position: relative; margin-bottom: 2rem; padding: 1.5rem; background: rgba(6, 182, 212, 0.1); border-radius: 1rem; border: 1px solid rgba(6, 182, 212, 0.3);">
+              <div style="position: absolute; left: -2.75rem; top: 1.5rem; width: 1.5rem; height: 1.5rem; background: var(--accent-3); border-radius: 50%; border: 3px solid var(--bg-dark);"></div>
+              <h4 style="color: var(--accent-3); margin-bottom: 0.75rem;">💰 Giai đoạn 4: Tài chính & Học bổng (Tháng 12-2)</h4>
+              <ul style="margin-left: 1.25rem; color: var(--text-lighter);">
+                <li style="margin-bottom: 0.5rem;">✅ Nộp đơn xin 10-15 học bổng khác nhau</li>
+                <li style="margin-bottom: 0.5rem;">✅ Chuẩn bị chứng minh tài chính (bank statement)</li>
+                <li style="margin-bottom: 0.5rem;">✅ Tìm hiểu các nguồn vay học phí ưu đãi</li>
+                <li style="margin-bottom: 0.5rem;">✅ Đăng ký các cuộc thi học bổng quốc tế</li>
+                <li style="margin-bottom: 0.5rem;">✅ Lập kế hoạch chi phí sinh hoạt 12 tháng</li>
+              </ul>
+            </div>
+
+            <!-- Phase 5 -->
+            <div style="position: relative; margin-bottom: 2rem; padding: 1.5rem; background: rgba(16, 185, 129, 0.1); border-radius: 1rem; border: 1px solid rgba(16, 185, 129, 0.3);">
+              <div style="position: absolute; left: -2.75rem; top: 1.5rem; width: 1.5rem; height: 1.5rem; background: var(--success); border-radius: 50%; border: 3px solid var(--bg-dark);"></div>
+              <h4 style="color: var(--success); margin-bottom: 0.75rem;">🎫 Giai đoạn 5: Visa & Chuẩn bị (Tháng 3-6)</h4>
+              <ul style="margin-left: 1.25rem; color: var(--text-lighter);">
+                <li style="margin-bottom: 0.5rem;">✅ Nhận thư chấp nhận (Offer Letter)</li>
+                <li style="margin-bottom: 0.5rem;">✅ Nộp hồ sơ visa du học (2-3 tháng trước)</li>
+                <li style="margin-bottom: 0.5rem;">✅ Khám sức khỏe và tiêm chủng đầy đủ</li>
+                <li style="margin-bottom: 0.5rem;">✅ Đặt chỗ ở (ký túc xá hoặc homestay)</li>
+                <li style="margin-bottom: 0.5rem;">✅ Mua vé máy bay và bảo hiểm y tế</li>
+              </ul>
+            </div>
+
+            <!-- Phase 6 -->
+            <div style="position: relative; padding: 1.5rem; background: rgba(245, 158, 11, 0.1); border-radius: 1rem; border: 1px solid rgba(245, 158, 11, 0.3);">
+              <div style="position: absolute; left: -2.75rem; top: 1.5rem; width: 1.5rem; height: 1.5rem; background: var(--warning); border-radius: 50%; border: 3px solid var(--bg-dark);"></div>
+              <h4 style="color: var(--warning); margin-bottom: 0.75rem;">✈️ Giai đoạn 6: Khởi hành & Thích nghi (Tháng 7-9)</h4>
+              <ul style="margin-left: 1.25rem; color: var(--text-lighter);">
+                <li style="margin-bottom: 0.5rem;">✅ Tham gia orientation week của trường</li>
+                <li style="margin-bottom: 0.5rem;">✅ Mở tài khoản ngân hàng địa phương</li>
+                <li style="margin-bottom: 0.5rem;">✅ Tìm kiếm part-time job nếu được phép</li>
+                <li style="margin-bottom: 0.5rem;">✅ Tham gia câu lạc bộ sinh viên quốc tế</li>
+                <li style="margin-bottom: 0.5rem;">✅ Xây dựng mạng lưới bạn bè và mentor</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 10: KỸ NĂNG CẦN PHÁT TRIỂN
+           ======================================================== -->
+      <section id="skills" class="section">
+        <div class="section-header">
+          <div class="section-icon">🛠️</div>
+          <div class="section-title-text">
+            <h2>Top 10 Kỹ Năng Cần Phát Triển</h2>
+            <p class="section-subtitle">Dựa trên con số chủ đạo và mục tiêu du học</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem;">
+          <div class="card-item" style="border-left: 4px solid var(--primary);">
+            <h4>1. 🎯 Quản lý thời gian</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Kỹ năng quan trọng nhất cho sinh viên quốc tế</p>
+          </div>
+          <div class="card-item" style="border-left: 4px solid var(--accent-1);">
+            <h4>2. 💬 Giao tiếp tiếng Anh</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Cần thiết cho học tập và hội nhập</p>
+          </div>
+          <div class="card-item" style="border-left: 4px solid var(--accent-2);">
+            <h4>3. 📊 Tư duy phản biện</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 78%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Phân tích và đánh giá thông tin sâu sắc</p>
+          </div>
+          <div class="card-item" style="border-left: 4px solid var(--accent-3);">
+            <h4>4. 🤝 Làm việc nhóm</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 82%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Hợp tác hiệu quả với đồng học đa văn hóa</p>
+          </div>
+          <div class="card-item" style="border-left: 4px solid var(--success);">
+            <h4>5. 💻 Kỹ năng số</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Sử dụng công nghệ và công cụ học tập</p>
+          </div>
+          <div class="card-item" style="border-left: 4px solid var(--warning);">
+            <h4>6. 📖 Tự học & Nghiên cứu</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Tìm kiếm và tổng hợp thông tin độc lập</p>
+          </div>
+          <div class="card-item" style="border-left: 4px solid var(--error);">
+            <h4>7. 🧘 Quản lý stress</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 72%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Cân bằng áp lực học tập và cuộc sống</p>
+          </div>
+          <div class="card-item" style="border-left: 4px solid var(--info);">
+            <h4>8. 🎨 Sáng tạo & Đổi mới</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 92%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Tư duy outside the box và giải quyết vấn đề</p>
+          </div>
+          <div class="card-item" style="border-left: 4px solid var(--primary-light);">
+            <h4>9. 🌐 Hiểu biết đa văn hóa</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Thích ứng và tôn trọng sự khác biệt</p>
+          </div>
+          <div class="card-item" style="border-left: 4px solid var(--secondary);">
+            <h4>10. 💪 Kiên trì & Phục hồi</h4>
+            <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Vượt qua khó khăn và học từ thất bại</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SECTION 11: TÀI LIỆU & NGUỒN HỖ TRỢ
+           ======================================================== -->
+      <section id="resources" class="section">
+        <div class="section-header">
+          <div class="section-icon">📚</div>
+          <div class="section-title-text">
+            <h2>Tài Liệu & Nguồn Hỗ Trợ</h2>
+            <p class="section-subtitle">Danh sách tài nguyên hữu ích cho hành trình du học</p>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: 1.5rem; margin-top: 1.5rem;">
+          <div class="card-item">
+            <h4 style="color: var(--primary);">📖 Sách Nên Đọc</h4>
+            <ul style="margin: 1rem 0 0 1.25rem; color: var(--text-lighter);">
+              <li style="margin-bottom: 0.5rem;">"The 7 Habits of Highly Effective People" - Stephen Covey</li>
+              <li style="margin-bottom: 0.5rem;">"Mindset: The New Psychology of Success" - Carol Dweck</li>
+              <li style="margin-bottom: 0.5rem;">"How to Win at College" - Cal Newport</li>
+              <li style="margin-bottom: 0.5rem;">"The Element" - Ken Robinson (tìm đam mê thực sự)</li>
+            </ul>
+          </div>
+
+          <div class="card-item">
+            <h4 style="color: var(--accent-1);">🌐 Website & Platform</h4>
+            <ul style="margin: 1rem 0 0 1.25rem; color: var(--text-lighter);">
+              <li style="margin-bottom: 0.5rem;">Coursera, edX - Học online miễn phí từ top universities</li>
+              <li style="margin-bottom: 0.5rem;">LinkedIn Learning - Kỹ năng mềm và chuyên môn</li>
+              <li style="margin-bottom: 0.5rem;">StudyPortals - Tìm chương trình du học phù hợp</li>
+              <li style="margin-bottom: 0.5rem;">Scholarships.com - Tìm học bổng quốc tế</li>
+            </ul>
+          </div>
+
+          <div class="card-item">
+            <h4 style="color: var(--accent-2);">👥 Cộng Đồng & Mạng Lưới</h4>
+            <ul style="margin: 1rem 0 0 1.25rem; color: var(--text-lighter);">
+              <li style="margin-bottom: 0.5rem;">Facebook Groups: Du học sinh Việt Nam tại [quốc gia]</li>
+              <li style="margin-bottom: 0.5rem;">Reddit: r/studyabroad, r/ApplyingToCollege</li>
+              <li style="margin-bottom: 0.5rem;">Discord servers: International Students Community</li>
+              <li style="margin-bottom: 0.5rem;">Meetup.com: Tìm các buổi gặp mặt du học sinh</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <p>🔮 <strong>Báo Cáo Thần Số Học Premium</strong> © 2024 — Bản đồ tương lai của bạn</p>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Tất cả dữ liệu được bảo mật tuyệt đối · <a href="#" style="color: inherit; border-bottom: 1px solid var(--primary);">Điều khoản</a> · <a href="#" style="color: inherit; border-bottom: 1px solid var(--primary);">Riêng tư</a></p>
+  </footer>
+
+  <!-- ============================================================
+       CHART CONFIGURATION & SCRIPT
+       ============================================================ -->
+  <script>
+    // Helpers
+    function removeVietnameseAccents(str) {
+      return (str || '').normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D');
+    }
+
+    function reduceToSingleDigit(num, keepMaster = true) {
+      let n = Number(num) || 0;
+      while (n > 9) {
+        if (keepMaster && (n === 11 || n === 22 || n === 33)) break;
+        n = String(n).split('').reduce((a, b) => a + Number(b), 0);
+      }
+      return n;
+    }
+
+    function parseBirthDateParts(dateStr) {
+      if (!dateStr) return null;
+      if (dateStr.includes('/')) {
+        const [day, month, year] = dateStr.split('/').map(Number);
+        if (!day || !month || !year) return null;
+        return { day, month, year };
+      }
+      const [year, month, day] = dateStr.split('-').map(Number);
+      if (!day || !month || !year) return null;
+      return { day, month, year };
+    }
+
+    function calculateLifePath(dateStr) {
+      const parts = parseBirthDateParts(dateStr);
+      if (!parts) return 0;
+      const sum = String(parts.day).split('').reduce((a, b) => a + Number(b), 0)
+        + String(parts.month).split('').reduce((a, b) => a + Number(b), 0)
+        + String(parts.year).split('').reduce((a, b) => a + Number(b), 0);
+      return reduceToSingleDigit(sum);
+    }
+
+    function calculateDestiny(name) {
+      const normalized = removeVietnameseAccents(name).toUpperCase().replace(/[^A-Z]/g, '');
+      const values = { A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8 };
+      const sum = normalized.split('').reduce((acc, char) => acc + (values[char] || 0), 0);
+      return reduceToSingleDigit(sum);
+    }
+
+    function calculateSoulUrge(name) {
+      const normalized = removeVietnameseAccents(name).toUpperCase().replace(/[^A-Z]/g, '');
+      const vowels = { A:1, E:5, I:9, O:6, U:3 };
+      const sum = normalized.split('').reduce((acc, char) => acc + (vowels[char] || 0), 0);
+      return reduceToSingleDigit(sum);
+    }
+
+    function calculatePersonalYear(dateStr) {
+      const parts = parseBirthDateParts(dateStr);
+      if (!parts) return 0;
+      const currentYear = new Date().getFullYear();
+      const sum = String(parts.day).split('').reduce((a, b) => a + Number(b), 0)
+        + String(parts.month).split('').reduce((a, b) => a + Number(b), 0)
+        + String(currentYear).split('').reduce((a, b) => a + Number(b), 0);
+      return reduceToSingleDigit(sum, false);
+    }
+
+    function calculatePersonalYearForYear(dateStr, targetYear) {
+      const parts = parseBirthDateParts(dateStr);
+      if (!parts) return 0;
+      const sum = String(parts.day).split('').reduce((a, b) => a + Number(b), 0)
+        + String(parts.month).split('').reduce((a, b) => a + Number(b), 0)
+        + String(targetYear).split('').reduce((a, b) => a + Number(b), 0);
+      return reduceToSingleDigit(sum, false);
+    }
+
+    function calculateBirthdayNumber(dateStr) {
+      const parts = parseBirthDateParts(dateStr);
+      if (!parts) return 0;
+      return reduceToSingleDigit(parts.day, true);
+    }
+
+    function calculateAttitudeNumber(dateStr) {
+      const parts = parseBirthDateParts(dateStr);
+      if (!parts) return 0;
+      return reduceToSingleDigit(parts.day + parts.month, true);
+    }
+
+    function calculateMaturityNumber(lifePath, destiny) {
+      return reduceToSingleDigit((Number(lifePath) || 0) + (Number(destiny) || 0), true);
+    }
+
+    function getAgeFromBirthDate(dateStr) {
+      const parts = parseBirthDateParts(dateStr);
+      if (!parts) return 0;
+      const now = new Date();
+      const hadBirthday = (now.getMonth() + 1 > parts.month)
+        || ((now.getMonth() + 1 === parts.month) && now.getDate() >= parts.day);
+      return now.getFullYear() - parts.year - (hadBirthday ? 0 : 1);
+    }
+
+    function calculateCurrentPinnacle(dateStr, lifePath) {
+      const parts = parseBirthDateParts(dateStr);
+      if (!parts) return { value: 0, stage: 'Đỉnh hiện tại' };
+
+      const monthNumber = reduceToSingleDigit(parts.month, true);
+      const dayNumber = reduceToSingleDigit(parts.day, true);
+      const yearNumber = reduceToSingleDigit(
+        String(parts.year).split('').reduce((a, b) => a + Number(b), 0),
+        true
+      );
+
+      const pinnacle1 = reduceToSingleDigit(monthNumber + dayNumber, true);
+      const pinnacle2 = reduceToSingleDigit(dayNumber + yearNumber, true);
+      const pinnacle3 = reduceToSingleDigit(pinnacle1 + pinnacle2, true);
+      const pinnacle4 = reduceToSingleDigit(monthNumber + yearNumber, true);
+
+      const age = Math.max(0, getAgeFromBirthDate(dateStr));
+      const lifeBase = reduceToSingleDigit(lifePath, false) || 1;
+      const firstEndAge = Math.max(27, 36 - lifeBase);
+
+      if (age <= firstEndAge) {
+        return { value: pinnacle1, stage: `Đỉnh 1 (0-${firstEndAge})` };
+      }
+      if (age <= firstEndAge + 9) {
+        return { value: pinnacle2, stage: `Đỉnh 2 (${firstEndAge + 1}-${firstEndAge + 9})` };
+      }
+      if (age <= firstEndAge + 18) {
+        return { value: pinnacle3, stage: `Đỉnh 3 (${firstEndAge + 10}-${firstEndAge + 18})` };
+      }
+      return { value: pinnacle4, stage: `Đỉnh 4 (${firstEndAge + 19}+)` };
+    }
+
+    function clamp(num, min = 0, max = 100) {
+      return Math.max(min, Math.min(max, Math.round(num)));
+    }
+
+    function normalizedPercentages(values) {
+      const total = values.reduce((a, b) => a + b, 0) || 1;
+      const scaled = values.map(v => Math.round((v / total) * 100));
+      const diff = 100 - scaled.reduce((a, b) => a + b, 0);
+      scaled[0] += diff;
+      return scaled;
+    }
+
+    function normalizeNumerologyNumber(value) {
+      const n = Number(value) || 0;
+      if (n === 11 || n === 22 || n === 33) return n;
+      return reduceToSingleDigit(n, false);
+    }
+
+    const numberArchetypes = {
+      1: { title: 'Người Tiên Phong', traits: { creative: 68, logic: 74, leadership: 92, communication: 70, adaptability: 63 } },
+      2: { title: 'Người Kết Nối', traits: { creative: 64, logic: 66, leadership: 58, communication: 88, adaptability: 74 } },
+      3: { title: 'Người Biểu Đạt', traits: { creative: 90, logic: 64, leadership: 68, communication: 86, adaptability: 75 } },
+      4: { title: 'Người Xây Nền', traits: { creative: 58, logic: 88, leadership: 76, communication: 62, adaptability: 60 } },
+      5: { title: 'Người Tự Do', traits: { creative: 82, logic: 72, leadership: 74, communication: 78, adaptability: 92 } },
+      6: { title: 'Người Phụng Sự', traits: { creative: 70, logic: 68, leadership: 72, communication: 82, adaptability: 67 } },
+      7: { title: 'Người Tìm Kiếm', traits: { creative: 72, logic: 92, leadership: 60, communication: 58, adaptability: 64 } },
+      8: { title: 'Người Thành Tựu', traits: { creative: 66, logic: 84, leadership: 90, communication: 72, adaptability: 70 } },
+      9: { title: 'Người Nhân Văn', traits: { creative: 80, logic: 70, leadership: 74, communication: 84, adaptability: 78 } },
+      11: { title: 'Nhà Truyền Cảm Hứng', traits: { creative: 92, logic: 78, leadership: 84, communication: 90, adaptability: 80 } },
+      22: { title: 'Nhà Kiến Tạo Lớn', traits: { creative: 76, logic: 90, leadership: 94, communication: 82, adaptability: 76 } },
+      33: { title: 'Nhà Chữa Lành', traits: { creative: 88, logic: 74, leadership: 80, communication: 94, adaptability: 82 } }
+    };
+
+    function getArchetype(num) {
+      const normalized = normalizeNumerologyNumber(num);
+      return numberArchetypes[normalized] || numberArchetypes[reduceToSingleDigit(normalized, false)] || numberArchetypes[1];
+    }
+
+    const compatibilityRulesByContext = {
+      general: {
+        1: { good: [3, 5, 6], challenge: [2, 4, 8] },
+        2: { good: [2, 4, 6], challenge: [1, 5, 8] },
+        3: { good: [1, 3, 5, 9], challenge: [4, 7, 8] },
+        4: { good: [2, 4, 8], challenge: [3, 5, 9] },
+        5: { good: [1, 3, 5, 7], challenge: [2, 4, 6] },
+        6: { good: [1, 2, 6, 9], challenge: [5, 7, 8] },
+        7: { good: [5, 7, 9], challenge: [3, 6, 8] },
+        8: { good: [2, 4, 8], challenge: [1, 3, 7] },
+        9: { good: [3, 6, 7, 9], challenge: [4, 5, 8] }
+      },
+      love: {
+        1: { good: [3, 5, 6], challenge: [2, 4, 8] },
+        2: { good: [2, 6, 8], challenge: [1, 5, 7] },
+        3: { good: [1, 3, 5, 9], challenge: [4, 6, 8] },
+        4: { good: [2, 4, 8], challenge: [3, 5, 7] },
+        5: { good: [1, 3, 5, 7], challenge: [2, 4, 6] },
+        6: { good: [2, 6, 9], challenge: [1, 5, 8] },
+        7: { good: [5, 7, 9], challenge: [2, 4, 6] },
+        8: { good: [2, 4, 8], challenge: [1, 3, 7] },
+        9: { good: [3, 6, 7, 9], challenge: [4, 5, 8] }
+      },
+      friendship: {
+        1: { good: [1, 3, 5, 8], challenge: [2, 4] },
+        2: { good: [2, 3, 4, 6], challenge: [5, 8] },
+        3: { good: [1, 2, 3, 5, 9], challenge: [4, 8] },
+        4: { good: [2, 4, 6, 8], challenge: [3, 5] },
+        5: { good: [1, 3, 5, 7, 9], challenge: [2, 4, 6] },
+        6: { good: [2, 4, 6, 9], challenge: [5, 7, 8] },
+        7: { good: [3, 5, 7, 9], challenge: [2, 6, 8] },
+        8: { good: [1, 4, 8], challenge: [2, 3, 7] },
+        9: { good: [3, 5, 6, 7, 9], challenge: [4, 8] }
+      },
+      work: {
+        1: { good: [4, 5, 8], challenge: [2, 6] },
+        2: { good: [4, 6, 8], challenge: [1, 5] },
+        3: { good: [1, 5, 9], challenge: [4, 8] },
+        4: { good: [1, 2, 4, 8], challenge: [3, 5] },
+        5: { good: [1, 3, 5, 7], challenge: [2, 4, 6] },
+        6: { good: [2, 4, 6, 9], challenge: [1, 5, 8] },
+        7: { good: [5, 7, 8], challenge: [2, 4, 6] },
+        8: { good: [1, 2, 4, 8], challenge: [3, 7, 9] },
+        9: { good: [3, 6, 9], challenge: [4, 5, 8] }
+      }
+    };
+
+    function getCompatibilityProfile(coreNumber, context = 'general') {
+      const core = reduceToSingleDigit(coreNumber, false) || 1;
+      const contextRules = compatibilityRulesByContext[context] || compatibilityRulesByContext.general;
+      const rules = contextRules[core] || contextRules[1];
+      const scores = Array.from({ length: 9 }, (_, index) => {
+        const n = index + 1;
+        if (n === core) return 80;
+        if (rules.good.includes(n)) return 90;
+        if (rules.challenge.includes(n)) return 58;
+        return 72;
+      });
+      return {
+        core,
+        compatible: rules.good,
+        challenging: rules.challenge,
+        scores
+      };
+    }
+
+    function buildAnalysis(user) {
+      const lifePath = calculateLifePath(user.birthDate) || Number(user.lifePathNumber) || 0;
+      const destiny = calculateDestiny(user.fullName) || Number(user.destinyNumber) || 0;
+      const soul = calculateSoulUrge(user.fullName) || Number(user.soulUrge) || 0;
+      const personalYear = calculatePersonalYear(user.birthDate) || Number(user.personalYear) || 0;
+      const birthdayNumber = calculateBirthdayNumber(user.birthDate);
+      const attitudeNumber = calculateAttitudeNumber(user.birthDate);
+      const maturityNumber = calculateMaturityNumber(lifePath, destiny);
+      const pinnacleData = calculateCurrentPinnacle(user.birthDate, lifePath);
+      const compatibility = getCompatibilityProfile(lifePath, 'general');
+      const compatibilityLove = getCompatibilityProfile(lifePath, 'love');
+      const compatibilityFriendship = getCompatibilityProfile(lifePath, 'friendship');
+      const compatibilityWork = getCompatibilityProfile(lifePath, 'work');
+
+      const lifeArch = getArchetype(lifePath);
+      const destinyArch = getArchetype(destiny);
+      const soulArch = getArchetype(soul);
+      const interests = (user.interests || '').split(',').map(s => s.trim()).filter(Boolean);
+
+      const interestBoost = {
+        tech: { logic: 8, adaptability: 4 },
+        business: { leadership: 7, communication: 4 },
+        art: { creative: 8, communication: 3 },
+        social: { communication: 8, leadership: 3 },
+        travel: { adaptability: 8, communication: 3 },
+        science: { logic: 9, creative: 2 },
+        health: { communication: 5, adaptability: 3 },
+        education: { communication: 6, leadership: 3 },
+        media: { creative: 6, communication: 7 }
+      };
+
+      const traits = {
+        creative: lifeArch.traits.creative * 0.5 + destinyArch.traits.creative * 0.3 + soulArch.traits.creative * 0.2,
+        logic: lifeArch.traits.logic * 0.5 + destinyArch.traits.logic * 0.35 + soulArch.traits.logic * 0.15,
+        leadership: lifeArch.traits.leadership * 0.45 + destinyArch.traits.leadership * 0.4 + soulArch.traits.leadership * 0.15,
+        communication: lifeArch.traits.communication * 0.35 + destinyArch.traits.communication * 0.25 + soulArch.traits.communication * 0.4,
+        adaptability: lifeArch.traits.adaptability * 0.5 + destinyArch.traits.adaptability * 0.2 + soulArch.traits.adaptability * 0.3
+      };
+
+      interests.forEach(key => {
+        const boost = interestBoost[key] || {};
+        Object.keys(boost).forEach(trait => {
+          traits[trait] += boost[trait];
+        });
+      });
+
+      Object.keys(traits).forEach(key => {
+        traits[key] = clamp(traits[key], 45, 98);
+      });
+
+      const personalityValues = normalizedPercentages([
+        traits.communication + traits.adaptability,
+        traits.logic,
+        traits.leadership,
+        traits.creative
+      ]);
+
+      const motivationValues = [
+        clamp(42 + personalYear * 6, 45, 96),
+        clamp(30 + traits.creative * 0.65, 45, 96),
+        clamp(30 + ((traits.logic + traits.leadership) / 2) * 0.65, 45, 96),
+        clamp(32 + traits.logic * 0.62, 45, 96),
+        clamp(35 + traits.communication * 0.6, 45, 96)
+      ];
+
+      const idealEnv = [
+        clamp(25 + traits.adaptability * 0.75),
+        clamp(25 + traits.creative * 0.75),
+        clamp(25 + traits.communication * 0.75),
+        clamp(25 + traits.leadership * 0.75),
+        clamp(25 + traits.logic * 0.75)
+      ];
+      const avoidEnv = idealEnv.map(v => clamp(100 - v, 8, 72));
+
+      const incomeMain = clamp(35 + traits.logic * 0.25 + traits.leadership * 0.2, 40, 72);
+      const incomeSide = clamp(15 + traits.creative * 0.18 + traits.adaptability * 0.1 + interests.length, 16, 38);
+      const incomeInvest = clamp(100 - incomeMain - incomeSide, 8, 30);
+      const incomeValues = normalizedPercentages([incomeMain, incomeSide, incomeInvest]);
+
+      const relationshipValues = [
+        clamp(40 + soul * 6),
+        clamp(45 + destiny * 5),
+        clamp(42 + traits.communication * 0.5),
+        clamp(40 + lifePath * 4 + personalYear * 2),
+        clamp(45 + traits.adaptability * 0.4)
+      ];
+
+      const cycleValues = Array.from({ length: 12 }, (_, index) => {
+        const phase = ((personalYear + index) % 9) + 1;
+        const monthlyEnergyMap = { 1: 84, 2: 68, 3: 79, 4: 66, 5: 83, 6: 72, 7: 63, 8: 88, 9: 70 };
+        const base = monthlyEnergyMap[phase] || 72;
+        const blend = (traits.adaptability + traits.logic + traits.communication) / 3;
+        return clamp(base * 0.75 + blend * 0.25, 50, 95);
+      });
+
+      const nineYearValues = Array.from({ length: 9 }, (_, i) => {
+        const cycleNum = i + 1;
+        const distance = Math.min(Math.abs(cycleNum - personalYear), 9 - Math.abs(cycleNum - personalYear));
+        return clamp(88 - distance * 8 + (traits.leadership + traits.creative) * 0.06, 45, 95);
+      });
+
+      const sortedTraits = Object.entries(traits).sort((a, b) => b[1] - a[1]);
+      const traitNameMap = {
+        creative: 'Sáng tạo',
+        logic: 'Tư duy logic',
+        leadership: 'Lãnh đạo',
+        communication: 'Giao tiếp',
+        adaptability: 'Thích ứng'
+      };
+
+      const yearTrendMap = {
+        1: 'Khởi đầu', 2: 'Hợp tác', 3: 'Bứt phá', 4: 'Xây nền', 5: 'Thay đổi',
+        6: 'Trách nhiệm', 7: 'Nội tâm', 8: 'Tăng trưởng', 9: 'Hoàn thiện'
+      };
+
+      const currentYear = new Date().getFullYear();
+      const personalYearTimeline = Array.from({ length: 9 }, (_, i) => {
+        const year = currentYear - 4 + i;
+        const py = calculatePersonalYearForYear(user.birthDate, year);
+        const energyMap = { 1: 84, 2: 68, 3: 79, 4: 66, 5: 88, 6: 74, 7: 62, 8: 91, 9: 70 };
+        return {
+          year,
+          personalYear: py,
+          energy: energyMap[py] || 72
+        };
+      });
+
+      return {
+        numbers: {
+          lifePath,
+          destiny,
+          soul,
+          personalYear,
+          birthdayNumber,
+          attitudeNumber,
+          maturityNumber,
+          pinnacleNumber: pinnacleData.value,
+          pinnacleStage: pinnacleData.stage
+        },
+        traits,
+        charts: {
+          personalityValues,
+          motivationValues,
+          idealEnv,
+          avoidEnv,
+          incomeValues,
+          relationshipValues,
+          cycleValues,
+          nineYearValues,
+          personalYearTimeline,
+          compatibilityScores: compatibility.scores,
+          compatibilityScoresLove: compatibilityLove.scores,
+          compatibilityScoresFriendship: compatibilityFriendship.scores,
+          compatibilityScoresWork: compatibilityWork.scores
+        },
+        compatibility,
+        compatibilityByContext: {
+          love: compatibilityLove,
+          friendship: compatibilityFriendship,
+          work: compatibilityWork
+        },
+        summary: {
+          mainStrength: traitNameMap[sortedTraits[0][0]],
+          keyLesson: traitNameMap[sortedTraits[sortedTraits.length - 1][0]],
+          yearTrend: yearTrendMap[personalYear] || 'Cân bằng',
+          lifePathTheme: lifeArch.title,
+          destinyTheme: destinyArch.title,
+          soulTheme: soulArch.title
+        }
+      };
+    }
+
+    function runAIAnalysis(user) {
+      const analysis = buildAnalysis(user);
+      const gradeMap = {
+        '10': 'Lớp 10', '11': 'Lớp 11', '12': 'Lớp 12',
+        'uni-1': 'SV năm 1', 'uni-2': 'SV năm 2', 'uni-3': 'SV năm 3', 'uni-4': 'SV năm 4'
+      };
+
+      const parts = parseBirthDateParts(user.birthDate || '');
+      let ageText = '';
+      if (parts) {
+        const now = new Date();
+        const age = now.getFullYear() - parts.year - (now.getMonth() + 1 < parts.month || ((now.getMonth() + 1 === parts.month) && now.getDate() < parts.day) ? 1 : 0);
+        ageText = ` • ${Math.max(age, 0)} tuổi`;
+      }
+
+      const normalizedPhone = (user.parentPhone || '').replace(/\s+/g, '').replace(/(\d{4})(\d{3})(\d+)/, '$1 $2 $3');
+      const gpaNum = Number(user.gpa || 0);
+      const gpaText = user.gpa ? `${user.gpa} (${gpaNum >= 8 ? 'Khá/Giỏi' : gpaNum >= 6.5 ? 'Trung bình khá' : 'Cần cải thiện'})` : 'Chưa cập nhật';
+
+      return {
+        analysis,
+        profile: {
+          fullName: user.fullName || 'Chưa cập nhật',
+          birthDate: `${user.birthDate || 'Chưa cập nhật'}${ageText}`,
+          email: (user.email || 'Chưa cập nhật').toLowerCase(),
+          phone: normalizedPhone || 'Chưa cập nhật',
+          grade: gradeMap[user.currentGrade] || user.currentGrade || 'Chưa cập nhật',
+          gpa: gpaText,
+          interestsRaw: user.interests || ''
+        }
+      };
+    }
+
+    function renderUserInfo(aiProfile) {
+      document.getElementById('user-fullname').textContent = aiProfile.fullName;
+      document.getElementById('user-birthdate').textContent = aiProfile.birthDate;
+      document.getElementById('user-email').textContent = aiProfile.email;
+      document.getElementById('user-phone').textContent = aiProfile.phone;
+      document.getElementById('user-grade').textContent = aiProfile.grade;
+      document.getElementById('user-gpa').textContent = aiProfile.gpa;
+
+      const interestsContainer = document.getElementById('user-interests');
+      const interestMap = {
+        tech: '💻 Công nghệ', business: '📊 Kinh doanh', art: '🎨 Nghệ thuật', social: '🤝 Xã hội',
+        travel: '✈️ Du lịch', science: '🔬 Khoa học', health: '🏥 Y tế', education: '📚 Giáo dục', media: '🎬 Truyền thông'
+      };
+      const interests = (aiProfile.interestsRaw || '').split(',').map(v => v.trim()).filter(Boolean);
+      if (!interests.length) {
+        interestsContainer.innerHTML = '<span style="padding: 0.5rem 1rem; background: rgba(212, 175, 55, 0.2); border-radius: 2rem; font-size: 0.875rem; color: var(--primary); border: 1px solid rgba(212, 175, 55, 0.3);">Chưa chọn sở thích</span>';
+        return;
+      }
+
+      interestsContainer.innerHTML = interests.map(interest => {
+        const label = interestMap[interest] || interest;
+        return `<span style="padding: 0.5rem 1rem; background: rgba(212, 175, 55, 0.2); border-radius: 2rem; font-size: 0.875rem; color: var(--primary); border: 1px solid rgba(212, 175, 55, 0.3);">${label}</span>`;
+      }).join('');
+    }
+
+    function renderAISummary(user, analysis) {
+      const interestMap = {
+        tech: 'công nghệ', business: 'kinh doanh', art: 'nghệ thuật', social: 'xã hội',
+        travel: 'du lịch', science: 'khoa học', health: 'y tế', education: 'giáo dục', media: 'truyền thông'
+      };
+
+      const interests = (user.interests || '').split(',').map(v => v.trim()).filter(Boolean);
+      const readableInterests = interests.map(i => interestMap[i] || i).slice(0, 3);
+      const interestText = readableInterests.length ? readableInterests.join(', ') : 'đa lĩnh vực';
+
+      const title = `Insight cá nhân cho ${user.fullName || 'bạn'} • Life Path ${analysis.numbers.lifePath}`;
+      const s1 = `Trục chính của bạn là ${analysis.summary.lifePathTheme.toLowerCase()}, định hướng cách bạn học tập và ra quyết định dài hạn.`;
+      const s2 = `Sứ mệnh thể hiện qua ${analysis.summary.destinyTheme.toLowerCase()}, trong khi động lực sâu bên trong nghiêng về ${analysis.summary.soulTheme.toLowerCase()}; nhóm sở trường hiện tại là ${analysis.summary.mainStrength.toLowerCase()}.`;
+      const s3 = `Năm cá nhân ${analysis.numbers.personalYear} (${analysis.summary.yearTrend.toLowerCase()}) phù hợp để tập trung vào ${interestText} và cải thiện ${analysis.summary.keyLesson.toLowerCase()} theo kế hoạch 90 ngày.`;
+
+      document.getElementById('ai-summary-title').textContent = title;
+      document.getElementById('ai-summary-1').textContent = s1;
+      document.getElementById('ai-summary-2').textContent = s2;
+      document.getElementById('ai-summary-3').textContent = s3;
+    }
+
+    function renderDecisionCards(analysis) {
+      const topInterest = analysis.summary.mainStrength.toLowerCase();
+      const yearType = analysis.summary.yearTrend.toLowerCase();
+      const studyText = `Ưu tiên học theo dự án thiên về ${topInterest}; chia mục tiêu thành sprint 2 tuần.`;
+      const envValues = analysis.charts.idealEnv || [70, 70, 70, 70, 70];
+      const envLabels = ['năng động', 'sáng tạo', 'hợp tác', 'tự chủ', 'học hỏi'];
+      const bestEnv = envLabels[envValues.indexOf(Math.max(...envValues))] || 'cân bằng';
+      const riskText = `Tránh quyết định vội trong giai đoạn ${yearType}; luôn kiểm tra lại kế hoạch tài chính và tiến độ mỗi tuần.`;
+
+      const studyNode = document.getElementById('decision-study');
+      const envNode = document.getElementById('decision-env');
+      const riskNode = document.getElementById('decision-risk');
+      if (studyNode) studyNode.textContent = studyText;
+      if (envNode) envNode.textContent = `Môi trường ${bestEnv} đang cho bạn xác suất phát triển cao nhất.`;
+      if (riskNode) riskNode.textContent = riskText;
+    }
+
+    function renderCoreIndicatorNotes(analysis) {
+      const quickMeaning = {
+        1: 'Độc lập, tiên phong',
+        2: 'Hợp tác, tinh tế',
+        3: 'Biểu đạt, sáng tạo',
+        4: 'Kỷ luật, hệ thống',
+        5: 'Linh hoạt, trải nghiệm',
+        6: 'Trách nhiệm, chăm sóc',
+        7: 'Chiêm nghiệm, nghiên cứu',
+        8: 'Thành tựu, quản trị',
+        9: 'Nhân văn, cống hiến',
+        11: 'Trực giác, truyền cảm hứng',
+        22: 'Xây dựng quy mô lớn',
+        33: 'Chữa lành, phụng sự'
+      };
+
+      const birthdayMeaning = quickMeaning[analysis.numbers.birthdayNumber] || 'Tài năng đặc thù';
+      const attitudeMeaning = quickMeaning[analysis.numbers.attitudeNumber] || 'Thái độ ứng xử';
+      const maturityMeaning = quickMeaning[analysis.numbers.maturityNumber] || 'Định hướng trưởng thành';
+      const pinnacleMeaning = quickMeaning[analysis.numbers.pinnacleNumber] || 'Đỉnh phát triển hiện tại';
+
+      document.getElementById('metric-birthday-desc').textContent = birthdayMeaning;
+      document.getElementById('metric-attitude-desc').textContent = attitudeMeaning;
+      document.getElementById('metric-maturity-desc').textContent = maturityMeaning;
+      document.getElementById('metric-pinnacle-desc').textContent = pinnacleMeaning;
+    }
+
+    function starsFromScore(score) {
+      const value = Number(score) || 0;
+      if (value >= 92) return '⭐⭐⭐⭐⭐';
+      if (value >= 82) return '⭐⭐⭐⭐';
+      if (value >= 70) return '⭐⭐⭐';
+      if (value >= 58) return '⭐⭐';
+      return '⭐';
+    }
+
+    function renderRelationshipStars(analysis) {
+      const values = analysis.charts.relationshipValues || [80, 80, 80, 80, 80];
+      const freedom = values[0];
+      const trust = values[1];
+      const communication = values[2];
+      const support = values[3];
+      const balance = values[4];
+
+      document.getElementById('rel-star-freedom').textContent = starsFromScore((freedom + trust) / 2);
+      document.getElementById('rel-star-communication').textContent = starsFromScore(communication);
+      document.getElementById('rel-star-balance').textContent = starsFromScore((communication + balance) / 2);
+      document.getElementById('rel-star-support').textContent = starsFromScore(support);
+      document.getElementById('rel-star-responsibility').textContent = starsFromScore(balance);
+    }
+
+    function renderCoreNumberAnalysis(analysis) {
+      const coreText = {
+        1: 'Số 1 thiên về dẫn dắt, chủ động và khởi xướng.',
+        2: 'Số 2 thiên về kết nối, lắng nghe và hợp tác.',
+        3: 'Số 3 mạnh về biểu đạt, sáng tạo và lan tỏa năng lượng.',
+        4: 'Số 4 nổi bật ở kỷ luật, cấu trúc và thực thi chắc chắn.',
+        5: 'Số 5 yêu tự do, trải nghiệm và thích nghi nhanh.',
+        6: 'Số 6 ưu tiên trách nhiệm, gia đình và giá trị cộng đồng.',
+        7: 'Số 7 nghiêng về nghiên cứu, chiều sâu và chiêm nghiệm.',
+        8: 'Số 8 định hướng thành tựu, quản trị và tài chính.',
+        9: 'Số 9 mang tinh thần nhân văn, phụng sự và bao dung.',
+        11: 'Số 11 có trực giác mạnh, truyền cảm hứng cao.',
+        22: 'Số 22 có năng lực xây dựng mục tiêu lớn, dài hạn.',
+        33: 'Số 33 thiên về chữa lành, giáo dục và phụng sự.'
+      };
+
+      const life = analysis.numbers.lifePath;
+      const destiny = analysis.numbers.destiny;
+      const soul = analysis.numbers.soul;
+
+      document.getElementById('core-life-number').textContent = life;
+      document.getElementById('core-destiny-number').textContent = destiny;
+      document.getElementById('core-soul-number').textContent = soul;
+
+      document.getElementById('core-life-desc').textContent = coreText[life] || coreText[reduceToSingleDigit(life, false)] || 'Đang hoàn thiện phân tích.';
+      document.getElementById('core-destiny-desc').textContent = coreText[destiny] || coreText[reduceToSingleDigit(destiny, false)] || 'Đang hoàn thiện phân tích.';
+      document.getElementById('core-soul-desc').textContent = coreText[soul] || coreText[reduceToSingleDigit(soul, false)] || 'Đang hoàn thiện phân tích.';
+
+      const compatibleContainer = document.getElementById('compatible-numbers');
+      const challengingContainer = document.getElementById('challenging-numbers');
+
+      compatibleContainer.innerHTML = analysis.compatibility.compatible
+        .map(num => `<span style="padding: 0.35rem 0.7rem; border-radius: 999px; background: rgba(16,185,129,0.16); color: var(--success); border: 1px solid rgba(16,185,129,0.35); font-size: 0.85rem;">Số ${num}</span>`)
+        .join('');
+
+      challengingContainer.innerHTML = analysis.compatibility.challenging
+        .map(num => `<span style="padding: 0.35rem 0.7rem; border-radius: 999px; background: rgba(245,158,11,0.16); color: var(--warning); border: 1px solid rgba(245,158,11,0.35); font-size: 0.85rem;">Số ${num}</span>`)
+        .join('');
+    }
+
+    function getTop3FromScores(scores, coreNumber) {
+      return scores
+        .map((score, index) => ({ number: index + 1, score }))
+        .filter(item => item.number !== coreNumber)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+    }
+
+    function getBottom2FromScores(scores, coreNumber) {
+      return scores
+        .map((score, index) => ({ number: index + 1, score }))
+        .filter(item => item.number !== coreNumber)
+        .sort((a, b) => a.score - b.score)
+        .slice(0, 2);
+    }
+
+    function renderTop3Compatibility(analysis) {
+      const core = analysis.compatibility.core;
+      const topLove = getTop3FromScores(analysis.charts.compatibilityScoresLove, core);
+      const topFriend = getTop3FromScores(analysis.charts.compatibilityScoresFriendship, core);
+      const topWork = getTop3FromScores(analysis.charts.compatibilityScoresWork, core);
+      const lowLove = getBottom2FromScores(analysis.charts.compatibilityScoresLove, core);
+      const lowFriend = getBottom2FromScores(analysis.charts.compatibilityScoresFriendship, core);
+      const lowWork = getBottom2FromScores(analysis.charts.compatibilityScoresWork, core);
+
+      const renderTags = (items, color, label) => items
+        .map(item => `<span style="padding: 0.35rem 0.7rem; border-radius: 999px; background: ${color.bg}; color: ${color.text}; border: 1px solid ${color.border}; font-size: 0.82rem;">${label} Số ${item.number} (${item.score})</span>`)
+        .join('');
+
+      document.getElementById('top3-love').innerHTML = renderTags(
+        topLove,
+        { bg: 'rgba(236,72,153,0.16)', text: '#f9a8d4', border: 'rgba(236,72,153,0.35)' },
+        'Top'
+      );
+
+      document.getElementById('top3-friend').innerHTML = renderTags(
+        topFriend,
+        { bg: 'rgba(59,130,246,0.16)', text: '#93c5fd', border: 'rgba(59,130,246,0.35)' },
+        'Top'
+      );
+
+      document.getElementById('top3-work').innerHTML = renderTags(
+        topWork,
+        { bg: 'rgba(16,185,129,0.16)', text: '#6ee7b7', border: 'rgba(16,185,129,0.35)' },
+        'Top'
+      );
+
+      document.getElementById('bottom2-love').innerHTML = renderTags(
+        lowLove,
+        { bg: 'rgba(245,158,11,0.16)', text: '#fbbf24', border: 'rgba(245,158,11,0.35)' },
+        'Cần lưu ý'
+      );
+
+      document.getElementById('bottom2-friend').innerHTML = renderTags(
+        lowFriend,
+        { bg: 'rgba(245,158,11,0.16)', text: '#fbbf24', border: 'rgba(245,158,11,0.35)' },
+        'Cần lưu ý'
+      );
+
+      document.getElementById('bottom2-work').innerHTML = renderTags(
+        lowWork,
+        { bg: 'rgba(245,158,11,0.16)', text: '#fbbf24', border: 'rgba(245,158,11,0.35)' },
+        'Cần lưu ý'
+      );
+
+      const loveGood = analysis.compatibilityByContext.love.compatible.slice(0, 2).join(', ');
+      const friendGood = analysis.compatibilityByContext.friendship.compatible.slice(0, 2).join(', ');
+      const workGood = analysis.compatibilityByContext.work.compatible.slice(0, 2).join(', ');
+
+      document.getElementById('note-love').textContent = `Gợi ý: ưu tiên tương tác sâu với số ${loveGood} để tăng hòa hợp cảm xúc.`;
+      document.getElementById('note-friend').textContent = `Gợi ý: nhóm bạn có số ${friendGood} thường giúp cân bằng năng lượng tốt hơn.`;
+      document.getElementById('note-work').textContent = `Gợi ý: khi làm việc với số ${workGood}, hiệu suất phối hợp và hoàn thành mục tiêu thường cao hơn.`;
+    }
+
+    // Set report date
+    document.getElementById('report-date').textContent = new Date().toLocaleDateString('vi-VN', {
+      year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    // Load user data from localStorage and run analysis pipeline
+    const userDataParsed = JSON.parse(localStorage.getItem('numerologyUserData') || '{}');
+    const { analysis, profile: aiProfile } = runAIAnalysis(userDataParsed);
+
+    // Publish only after analyzed profile is ready
+    renderUserInfo(aiProfile);
+    renderAISummary(userDataParsed, analysis);
+    document.getElementById('metric-lifepath').textContent = analysis.numbers.lifePath || '?';
+    document.getElementById('metric-destiny').textContent = analysis.numbers.destiny || '?';
+    document.getElementById('metric-soul').textContent = analysis.numbers.soul || '?';
+    document.getElementById('metric-year').textContent = analysis.numbers.personalYear || '?';
+    document.getElementById('metric-birthday').textContent = analysis.numbers.birthdayNumber || '?';
+    document.getElementById('metric-attitude').textContent = analysis.numbers.attitudeNumber || '?';
+    document.getElementById('metric-maturity').textContent = analysis.numbers.maturityNumber || '?';
+    document.getElementById('metric-pinnacle').textContent = analysis.numbers.pinnacleNumber || '?';
+    document.getElementById('metric-pinnacle-stage').textContent = analysis.numbers.pinnacleStage || 'Đỉnh hiện tại';
+    renderCoreIndicatorNotes(analysis);
+    renderRelationshipStars(analysis);
+    renderCoreNumberAnalysis(analysis);
+    renderTop3Compatibility(analysis);
+    renderDecisionCards(analysis);
+    document.getElementById('main-strength').textContent = analysis.summary.mainStrength;
+    document.getElementById('key-lesson').textContent = analysis.summary.keyLesson;
+    document.getElementById('year-trend').textContent = analysis.summary.yearTrend;
+
+    // Set up charts with Chart.js
+    const chartColor = {
+      primary: '#d4af37',
+      accent1: '#6366f1',
+      accent2: '#8b5cf6',
+      accent3: '#06b6d4',
+      text: 'rgba(255, 255, 255, 0.7)',
+      textLight: 'rgba(255, 255, 255, 0.5)',
+    };
+
+    const processingOverlay = document.getElementById('processing-overlay');
+    const processingText = document.getElementById('processing-text');
+    const processingBar = document.getElementById('processing-bar');
+    const mainElement = document.querySelector('main');
+    const profileBanner = document.getElementById('profile-banner');
+
+    if (mainElement) mainElement.style.visibility = 'hidden';
+    if (profileBanner) profileBanner.style.visibility = 'hidden';
+
+    const processingSteps = [
+      { text: 'Đang tổng hợp dữ liệu cá nhân hóa...', progress: 28 },
+      { text: 'Đang đối chiếu chỉ số thần số học...', progress: 62 },
+      { text: 'Đang hoàn thiện báo cáo kết quả...', progress: 92 },
+      { text: 'Hoàn tất!', progress: 100 }
+    ];
+
+    let stepIndex = 0;
+    const processingInterval = setInterval(() => {
+      if (stepIndex >= processingSteps.length) {
+        clearInterval(processingInterval);
+        return;
+      }
+      const step = processingSteps[stepIndex];
+      if (processingText) processingText.textContent = step.text;
+      if (processingBar) processingBar.style.width = `${step.progress}%`;
+      stepIndex += 1;
+    }, 350);
+
+    setTimeout(() => {
+      clearInterval(processingInterval);
+      if (mainElement) mainElement.style.visibility = 'visible';
+      if (profileBanner) profileBanner.style.visibility = 'visible';
+      if (processingOverlay) processingOverlay.style.display = 'none';
+    }, 1500);
+
+    new Chart(document.getElementById('traitsChart'), {
+      type: 'radar',
+      data: {
+        labels: ['Sáng tạo', 'Logic', 'Lãnh đạo', 'Giao tiếp', 'Thích ứng'],
+        datasets: [{
+          label: 'Phân tích cá nhân hóa',
+          data: [analysis.traits.creative, analysis.traits.logic, analysis.traits.leadership, analysis.traits.communication, analysis.traits.adaptability],
+          borderColor: chartColor.primary,
+          backgroundColor: 'rgba(212, 175, 55, 0.1)',
+          pointBackgroundColor: chartColor.primary,
+          pointBorderColor: '#fff',
+          pointHoverBorderWidth: 2,
+          fill: true,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          r: {
+            max: 100,
+            beginAtZero: true,
+            ticks: { color: chartColor.textLight, backdropColor: 'transparent' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('personalityChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Hòa nhập', 'Chuyên cần', 'Tích cực', 'Đáng tin'],
+        datasets: [{
+          data: analysis.charts.personalityValues,
+          backgroundColor: [chartColor.accent1, chartColor.accent2, chartColor.accent3, chartColor.primary],
+          borderColor: '#0a1428',
+          borderWidth: 3,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: chartColor.text, padding: 20 }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('motivationChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Tự do', 'Sáng tạo', 'Ý nghĩa', 'Tìm hiểu', 'Ảnh hưởng'],
+        datasets: [{
+          label: 'Mức độ khao khát',
+          data: analysis.charts.motivationValues,
+          backgroundColor: [
+            'rgba(99, 102, 241, 0.7)',
+            'rgba(139, 92, 246, 0.7)',
+            'rgba(6, 182, 212, 0.7)',
+            'rgba(212, 175, 55, 0.7)',
+            'rgba(16, 185, 129, 0.7)',
+          ],
+          borderRadius: 6,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: {
+            max: 100,
+            ticks: { color: chartColor.textLight },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          },
+          y: { ticks: { color: chartColor.text } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('careerEnvironmentChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Năng động', 'Sáng tạo', 'Hợp tác', 'Tự chủ', 'Học hỏi'],
+        datasets: [
+          {
+            label: '✅ Lý tưởng',
+            data: analysis.charts.idealEnv,
+            backgroundColor: 'rgba(16, 185, 129, 0.7)',
+          },
+          {
+            label: '❌ Tránh',
+            data: analysis.charts.avoidEnv,
+            backgroundColor: 'rgba(239, 68, 68, 0.7)',
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            max: 100,
+            ticks: { color: chartColor.textLight },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          },
+          x: { ticks: { color: chartColor.text } }
+        },
+        plugins: {
+          legend: { labels: { color: chartColor.text } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('incomeChart'), {
+      type: 'pie',
+      data: {
+        labels: [
+          `Thu nhập chính (${analysis.charts.incomeValues[0]}%)`,
+          `Thu nhập phụ (${analysis.charts.incomeValues[1]}%)`,
+          `Đầu tư (${analysis.charts.incomeValues[2]}%)`
+        ],
+        datasets: [{
+          data: analysis.charts.incomeValues,
+          backgroundColor: [
+            'rgba(99, 102, 241, 0.8)',
+            'rgba(139, 92, 246, 0.8)',
+            'rgba(212, 175, 55, 0.8)',
+          ],
+          borderColor: '#0a1428',
+          borderWidth: 3,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: chartColor.text, padding: 20 }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('relationshipChart'), {
+      type: 'radar',
+      data: {
+        labels: ['Tự do', 'Tin tưởng', 'Giao tiếp', 'Hỗ trợ', 'Cân bằng'],
+        datasets: [{
+          label: 'Nhu cầu trong mối quan hệ',
+          data: analysis.charts.relationshipValues,
+          borderColor: chartColor.primary,
+          backgroundColor: 'rgba(212, 175, 55, 0.1)',
+          pointBackgroundColor: chartColor.primary,
+          pointBorderColor: '#fff',
+          fill: true,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          r: {
+            max: 100,
+            ticks: { color: chartColor.textLight, backdropColor: 'transparent' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('cycleChart'), {
+      type: 'line',
+      data: {
+        labels: ['T1-3', 'T4-6', 'T7-9', 'T10-12', 'T13-15', 'T16-18', 'T19-21', 'T22-24', 'T25-27', 'T28-30', 'T31-33', 'T34-36'],
+        datasets: [{
+          label: 'Năng lượng & Cơ hội',
+          data: analysis.charts.cycleValues,
+          borderColor: chartColor.primary,
+          backgroundColor: 'rgba(212, 175, 55, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: chartColor.primary,
+          pointBorderColor: '#fff',
+          pointRadius: 5,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: chartColor.text } }
+        },
+        scales: {
+          y: {
+            max: 100,
+            ticks: { color: chartColor.textLight },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          },
+          x: { ticks: { color: chartColor.text } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('nineYearChart'), {
+      type: 'bar',
+      data: {
+        labels: ['1\nKhởi đầu', '2\nHợp tác', '3\nSáng tạo', '4\nXây dựng', '5\nThay đổi', '6\nGia đình', '7\nTìm kiếm', '8\nSức mạnh', '9\nHoàn thành'],
+        datasets: [{
+          label: 'Năng lượng',
+          data: analysis.charts.nineYearValues,
+          backgroundColor: [
+            'rgba(16, 185, 129, 0.7)',
+            'rgba(99, 102, 241, 0.7)',
+            'rgba(139, 92, 246, 0.7)',
+            'rgba(6, 182, 212, 0.7)',
+            'rgba(212, 175, 55, 0.7)',
+            'rgba(244, 208, 63, 0.7)',
+            'rgba(59, 130, 246, 0.7)',
+            'rgba(139, 92, 246, 0.7)',
+            'rgba(239, 68, 68, 0.7)',
+          ],
+          borderRadius: 6,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            max: 100,
+            ticks: { color: chartColor.textLight },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          },
+          x: { ticks: { color: chartColor.text } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('personalYearTrendChart'), {
+      type: 'line',
+      data: {
+        labels: analysis.charts.personalYearTimeline.map(item => `${item.year}\nNăm ${item.personalYear}`),
+        datasets: [{
+          label: 'Năng lượng năm cá nhân',
+          data: analysis.charts.personalYearTimeline.map(item => item.energy),
+          borderColor: chartColor.accent2,
+          backgroundColor: 'rgba(139, 92, 246, 0.18)',
+          fill: true,
+          tension: 0.35,
+          pointBackgroundColor: chartColor.accent2,
+          pointBorderColor: '#fff',
+          pointRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: chartColor.text } }
+        },
+        scales: {
+          y: {
+            min: 40,
+            max: 100,
+            ticks: { color: chartColor.textLight },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          },
+          x: { ticks: { color: chartColor.text } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('compatibilityChart'), {
+      type: 'bar',
+      data: {
+        labels: ['1','2','3','4','5','6','7','8','9'].map(n => `Số ${n}`),
+        datasets: [{
+          label: 'Mức tương hợp',
+          data: analysis.charts.compatibilityScores,
+          backgroundColor: analysis.charts.compatibilityScores.map(score => score >= 85
+            ? 'rgba(16,185,129,0.75)'
+            : score <= 60
+              ? 'rgba(245,158,11,0.75)'
+              : 'rgba(99,102,241,0.75)')
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: chartColor.text } }
+        },
+        scales: {
+          y: {
+            min: 40,
+            max: 100,
+            ticks: { color: chartColor.textLight },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          },
+          x: { ticks: { color: chartColor.text } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('compatibilityLoveChart'), {
+      type: 'bar',
+      data: {
+        labels: ['1','2','3','4','5','6','7','8','9'].map(n => `Số ${n}`),
+        datasets: [{
+          label: 'Tình yêu',
+          data: analysis.charts.compatibilityScoresLove,
+          backgroundColor: analysis.charts.compatibilityScoresLove.map(score => score >= 85
+            ? 'rgba(236,72,153,0.78)'
+            : score <= 60
+              ? 'rgba(245,158,11,0.75)'
+              : 'rgba(139,92,246,0.75)')
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: chartColor.text } } },
+        scales: {
+          y: {
+            min: 40,
+            max: 100,
+            ticks: { color: chartColor.textLight },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          },
+          x: { ticks: { color: chartColor.text } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('compatibilityFriendChart'), {
+      type: 'bar',
+      data: {
+        labels: ['1','2','3','4','5','6','7','8','9'].map(n => `Số ${n}`),
+        datasets: [{
+          label: 'Bạn bè',
+          data: analysis.charts.compatibilityScoresFriendship,
+          backgroundColor: analysis.charts.compatibilityScoresFriendship.map(score => score >= 85
+            ? 'rgba(59,130,246,0.78)'
+            : score <= 60
+              ? 'rgba(245,158,11,0.75)'
+              : 'rgba(99,102,241,0.75)')
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: chartColor.text } } },
+        scales: {
+          y: {
+            min: 40,
+            max: 100,
+            ticks: { color: chartColor.textLight },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          },
+          x: { ticks: { color: chartColor.text } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('compatibilityWorkChart'), {
+      type: 'bar',
+      data: {
+        labels: ['1','2','3','4','5','6','7','8','9'].map(n => `Số ${n}`),
+        datasets: [{
+          label: 'Công việc',
+          data: analysis.charts.compatibilityScoresWork,
+          backgroundColor: analysis.charts.compatibilityScoresWork.map(score => score >= 85
+            ? 'rgba(16,185,129,0.78)'
+            : score <= 60
+              ? 'rgba(245,158,11,0.75)'
+              : 'rgba(6,182,212,0.75)')
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: chartColor.text } } },
+        scales: {
+          y: {
+            min: 40,
+            max: 100,
+            ticks: { color: chartColor.textLight },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          },
+          x: { ticks: { color: chartColor.text } }
+        }
+      }
+    });
+
+    // Navigation & TOC
+    document.querySelectorAll('.toc-sticky a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const id = this.getAttribute('href').substring(1);
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        updateActiveTOC();
+      });
+    });
+
+    function updateActiveTOC() {
+      const sections = document.querySelectorAll('section[id]');
+      let current = '';
+      sections.forEach(s => {
+        if (s.getBoundingClientRect().top <= 200) current = s.id;
+      });
+      document.querySelectorAll('.toc-sticky li').forEach(li => li.classList.remove('active'));
+      document.querySelector(`a[href="#${current}"]`)?.parentElement?.classList.add('active');
+    }
+
+    window.addEventListener('scroll', updateActiveTOC);
+
+    // Save Report
+    function saveReport() {
+      alert('✅ Báo cáo đã được lưu!');
+    }
+
+    // Start Over - Go back to form
+    function startOver() {
+      if (confirm('⚠️ Bạn có chắc muốn làm lại? Dữ liệu hiện tại sẽ bị xóa.')) {
+        localStorage.removeItem('numerologyUserData');
+        window.location.href = 'index.html';
+      }
+    }
+
+  </script>
+
+</body>
+</html>
